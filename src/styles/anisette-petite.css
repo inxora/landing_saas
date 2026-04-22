@@ -1,0 +1,48 @@
+/* Misma familia y stack que landingpage_nuevo; archivos en public/fonts/ (OTF del proyecto). */
+@font-face {
+  font-family: "Anisette Petite";
+  src:
+    local("Anisette Petite"),
+    local("AnisettePetite"),
+    local("Anisette Petit"),
+    url("/fonts/AnisettePetit-Light.otf") format("opentype");
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Anisette Petite";
+  src:
+    local("Anisette Petite"),
+    local("AnisettePetite"),
+    local("Anisette Petit"),
+    url("/fonts/AnisettePetit-Regular.otf") format("opentype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Anisette Petite";
+  src:
+    local("Anisette Petite"),
+    local("AnisettePetite"),
+    local("Anisette Petit"),
+    url("/fonts/AnisettePetit-Bold.otf") format("opentype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Anisette Petite";
+  src:
+    local("Anisette Petite"),
+    local("AnisettePetite"),
+    local("Anisette Petit"),
+    url("/fonts/AnisettePetit-ExBold.otf") format("opentype");
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}

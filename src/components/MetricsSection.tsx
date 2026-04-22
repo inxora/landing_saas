@@ -1,52 +1,128 @@
 import React from 'react';
+import { useI18nCopy } from '../context/I18nContext';
+
+const ICONS = ['device_hub', 'sync', 'verified', 'event_available'] as const;
+const TONE: { ring: string; label: string; stat: string; icon: string }[] = [
+  { ring: 'border-sky-200/80', label: 'text-sky-950/90', stat: 'text-sky-900', icon: 'bg-sky-500/15 text-sky-800' },
+  { ring: 'border-rose-200/80', label: 'text-rose-950/90', stat: 'text-rose-900', icon: 'bg-rose-500/15 text-rose-800' },
+  { ring: 'border-violet-200/80', label: 'text-violet-950/90', stat: 'text-violet-900', icon: 'bg-violet-500/15 text-violet-800' },
+  { ring: 'border-emerald-200/80', label: 'text-emerald-950/90', stat: 'text-emerald-900', icon: 'bg-emerald-600/15 text-emerald-800' },
+];
+
+const FLOAT: string[] = [
+  'top-[2%] left-0 w-[min(200px,48%)] -rotate-1',
+  'top-[16%] right-0 w-[min(200px,48%)] rotate-1',
+  'bottom-[18%] left-0 w-[min(200px,48%)] rotate-[0.5deg]',
+  'bottom-[2%] right-0 w-[min(200px,48%)] -rotate-1',
+];
+
+type ResultCardData = { stat: string; label: string; desc: string };
+
+function ResultCard({
+  c,
+  i,
+  className = '',
+}: {
+  c: ResultCardData;
+  i: number;
+  className?: string;
+}) {
+  return (
+    <div
+      className={`
+        rounded-2xl border-2 p-4 bg-gradient-to-br from-white/80 to-white/30 backdrop-blur-sm
+        shadow-[0_10px_36px_-8px_rgba(15,23,42,0.18)]
+        transition-transform duration-300 md:hover:scale-[1.02] hover:shadow-lg
+        ${TONE[i].ring}
+        ${className}
+      `}
+    >
+      <div className="flex items-start gap-3 text-left">
+        <div
+          className={`shrink-0 w-10 h-10 rounded-xl flex items-center justify-center ${TONE[i].icon}`}
+          aria-hidden
+        >
+          <span className="material-symbols-rounded text-[22px]">{ICONS[i]}</span>
+        </div>
+        <div className="min-w-0 flex-1">
+          <p
+            className={`text-2xl sm:text-[1.6rem] font-medium tracking-tight leading-none tabular-nums ${TONE[i].stat}`}
+          >
+            {c.stat}
+          </p>
+          <p className={`text-sm sm:text-base font-medium mt-1.5 ${TONE[i].label}`}>
+            {c.label}
+          </p>
+          <p className="text-xs sm:text-sm text-gray-500 mt-1.5 leading-snug">{c.desc}</p>
+        </div>
+      </div>
+    </div>
+  );
+}
 
 const MetricsSection: React.FC = () => {
+  const { copy } = useI18nCopy();
+  const m = copy.metrics;
+
   return (
-    <section className="py-20 sm:py-32 bg-white border-b border-gray-100">
-      <div className="container px-4 mx-auto">
-        <div className="text-center max-w-3xl mx-auto mb-16 sm:mb-24">
-          <span className="inline-block font-mono text-[10px] sm:text-xs text-[#139ED4] tracking-[0.1em] uppercase border border-[#139ED4]/20 bg-[#139ED4]/5 px-3 py-1.5 rounded-full mb-6">
-            04 · Resultados
-          </span>
-          <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight text-[#171D4C] uppercase leading-[1.1]">
-            Lo que cambia cuando Compras <em className="text-[#139ED4] not-italic font-semibold">opera con INXORA.</em>
-          </h2>
+    <section
+      id="resultados"
+      className="py-16 sm:py-24 bg-[#F9FAFB] border-b border-gray-200/80 overflow-x-hidden"
+    >
+      <div className="container px-4 sm:px-5 mx-auto max-w-6xl">
+        <div className="flex flex-wrap justify-center items-center gap-6 sm:gap-10 md:gap-14 opacity-50 grayscale contrast-90 mb-14 sm:mb-20">
+          {m.trust.map((name) => (
+            <span
+              key={name}
+              className="font-mono text-[10px] sm:text-[11px] tracking-[0.2em] text-gray-500 uppercase"
+            >
+              {name}
+            </span>
+          ))}
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-12 divide-y sm:divide-y-0 sm:divide-x divide-gray-100">
-          
-          <div className="pt-8 sm:pt-0 sm:px-6 text-center lg:text-left flex flex-col justify-center">
-            <div className="text-5xl sm:text-6xl font-extrabold tracking-tighter text-[#171D4C] mb-4">
-              −42<sup className="text-3xl sm:text-4xl text-[#D90E8C]">%</sup>
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 lg:items-center">
+          <div className="order-2 lg:order-1 text-center lg:text-left max-w-xl mx-auto lg:mx-0">
+            <span className="inline-block text-[10px] sm:text-xs font-mono tracking-wider text-gray-600 border border-gray-300/80 rounded-full px-3 py-1.5 bg-white shadow-sm">
+              {m.tag}
+            </span>
+            <h2 className="mt-5 sm:mt-6 font-display text-2xl sm:text-3xl md:text-[2.05rem] font-medium tracking-tight text-gray-900 leading-[1.15]">
+              {m.title}
+            </h2>
+            <p className="mt-4 text-[15px] sm:text-base text-gray-600 leading-relaxed">{m.sub}</p>
+            <div className="mt-8 flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center lg:justify-start">
+              <a
+                href="#producto"
+                className="inline-flex items-center justify-center gap-2 rounded-2xl px-6 py-3.5 text-sm font-medium bg-[#1A1A1A] text-white border border-[#1A1A1A] hover:bg-gray-800 transition-colors shadow-md"
+              >
+                {m.ctaPrimary}
+                <span className="material-symbols-rounded text-[20px]">arrow_forward</span>
+              </a>
+              <a
+                href="#plataforma"
+                className="inline-flex items-center justify-center gap-2 rounded-2xl px-6 py-3.5 text-sm font-medium bg-white text-gray-800 border border-gray-200/90 hover:border-gray-300 transition-colors"
+              >
+                {m.ctaSecondary}
+              </a>
             </div>
-            <div className="text-lg font-bold text-[#171D4C] mb-2">Tiempo de ciclo de OC</div>
-            <div className="text-sm text-gray-500 leading-relaxed">Desde la solicitud interna hasta la orden aprobada al proveedor.</div>
           </div>
 
-          <div className="pt-8 sm:pt-0 sm:px-6 text-center lg:text-left flex flex-col justify-center">
-            <div className="text-5xl sm:text-6xl font-extrabold tracking-tighter text-[#171D4C] mb-4">
-              +3.2<sup className="text-3xl sm:text-4xl text-[#139ED4]">x</sup>
+          <div className="order-1 lg:order-2 w-full max-w-lg mx-auto lg:max-w-none">
+            <div className="lg:hidden flex flex-col gap-3.5 w-full">
+              {m.cards.map((c, i) => (
+                <ResultCard key={c.label} c={c} i={i} />
+              ))}
             </div>
-            <div className="text-lg font-bold text-[#171D4C] mb-2">Proveedores evaluados</div>
-            <div className="text-sm text-gray-500 leading-relaxed">Multiplica la cobertura de evaluación sin sumar headcount al equipo.</div>
-          </div>
 
-          <div className="pt-8 sm:pt-0 sm:px-6 text-center lg:text-left flex flex-col justify-center">
-            <div className="text-5xl sm:text-6xl font-extrabold tracking-tighter text-[#171D4C] mb-4">
-              100<sup className="text-3xl sm:text-4xl text-[#1a7f4e]">%</sup>
+            <div className="hidden lg:block relative w-full h-[min(500px,52vh)] min-h-[480px]">
+              <div className="metrics-cube-3d" aria-hidden />
+              {m.cards.map((c, i) => (
+                <div key={c.label} className={`absolute z-20 ${FLOAT[i]}`}>
+                  <ResultCard c={c} i={i} className="w-full" />
+                </div>
+              ))}
             </div>
-            <div className="text-lg font-bold text-[#171D4C] mb-2">Trazabilidad auditable</div>
-            <div className="text-sm text-gray-500 leading-relaxed">Cada OC, contrato y pago queda registrado con autoría y timestamp.</div>
           </div>
-
-          <div className="pt-8 sm:pt-0 sm:px-6 text-center lg:text-left flex flex-col justify-center">
-            <div className="text-5xl sm:text-6xl font-extrabold tracking-tighter text-[#171D4C] mb-4">
-              30<sup className="text-3xl sm:text-4xl text-[#771A53]">d</sup>
-            </div>
-            <div className="text-lg font-bold text-[#171D4C] mb-2">Go-live promedio</div>
-            <div className="text-sm text-gray-500 leading-relaxed">Con onboarding guiado, migración de datos y capacitación incluidas.</div>
-          </div>
-
         </div>
       </div>
     </section>

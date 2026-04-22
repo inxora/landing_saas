@@ -1,16 +1,62 @@
-import React from 'react';
+import React, { useLayoutEffect, useRef, useState } from 'react';
+
+/** Ancho de referencia del mockup (mismo max-width que desktop) para escalar sin recortar layout. */
+const DASH_DESIGN_WIDTH_PX = 1160;
 
 const DashboardMockup: React.FC = () => {
+  const viewportRef = useRef<HTMLDivElement>(null);
+  const innerRef = useRef<HTMLDivElement>(null);
+  const [scale, setScale] = useState(1);
+  const [viewportHeightPx, setViewportHeightPx] = useState<number | null>(null);
+
+  useLayoutEffect(() => {
+    const viewport = viewportRef.current;
+    if (!viewport || typeof ResizeObserver === 'undefined') return;
+
+    const update = () => {
+      const w = viewport.clientWidth;
+      const nextScale = Math.min(1, w / DASH_DESIGN_WIDTH_PX);
+      setScale(nextScale);
+
+      const inner = innerRef.current;
+      if (inner) {
+        const h = inner.offsetHeight;
+        setViewportHeightPx(Math.ceil(h * nextScale));
+      }
+    };
+
+    update();
+    const ro = new ResizeObserver(() => update());
+    ro.observe(viewport);
+    const inner = innerRef.current;
+    if (inner) ro.observe(inner);
+    return () => ro.disconnect();
+  }, []);
+
   return (
     <div className="container dash-wrap">
-      <div className="dash-frame">
-        <div className="dash-bar">
-          <div className="circles"><i></i><i></i><i></i></div>
-          <div className="dash-url">app.inxora.com/proveedores</div>
-          <div style={{ width: '54px' }}></div>
-        </div>
-        <div className="dash-body">
-          <aside className="side">
+      <div
+        ref={viewportRef}
+        className="dash-scale-viewport"
+        style={viewportHeightPx != null ? { height: viewportHeightPx } : undefined}
+      >
+        <div
+          ref={innerRef}
+          className="dash-scale-inner"
+          style={{
+            width: DASH_DESIGN_WIDTH_PX,
+            transform: `scale(${scale})`,
+            transformOrigin: 'top center',
+          }}
+        >
+          <div className="dash-frame dash-frame--scaled">
+            <div className="dash-bar">
+              <div className="circles"><i></i><i></i><i></i></div>
+              <div className="dash-url">app.inxora.com/proveedores</div>
+              <div style={{ width: '54px' }}></div>
+            </div>
+            <div className="dash-body">
+              <aside className="side">
             <div className="side-label">Operación</div>
             <div className="side-item"><span className="ic"></span>Dashboard</div>
             <div className="side-item active"><span className="ic"></span>Proveedores <span className="count">248</span></div>
@@ -114,6 +160,8 @@ const DashboardMockup: React.FC = () => {
                 </tbody>
               </table>
             </div>
+          </div>
+        </div>
           </div>
         </div>
       </div>

@@ -1,86 +1,184 @@
 import React from 'react';
+import { useI18nCopy } from '../context/I18nContext';
+import type { PlatformVisualCopy } from '../i18n/saasCopy';
+
+function NorthEastIcon() {
+  return <span className="material-symbols-rounded text-base leading-none text-[#171D4C]">north_east</span>;
+}
+
+/** Mini-visuales abstractos (referencia “screenshot” en cada tarjeta) */
+function PlatformVisual({ index, visual }: { index: number; visual: PlatformVisualCopy }) {
+  const v = index % 6;
+  if (v === 0) {
+    return (
+      <div className="flex h-full min-h-0 flex-col gap-2">
+        <div className="h-1.5 w-2/3 rounded bg-gray-200/80" />
+        <div className="h-7 rounded-md border border-dashed border-[#139ED4]/30 bg-white flex items-center px-2 text-[8px] text-gray-400">
+          {visual.rucLine}
+        </div>
+        <div className="flex gap-1.5">
+          <div className="h-5 flex-1 rounded bg-white border border-gray-200" />
+          <div className="h-5 w-8 rounded bg-[#139ED4]/20" />
+        </div>
+        <div className="h-1.5 w-1/2 rounded bg-gray-200/60 mt-auto" />
+      </div>
+    );
+  }
+  if (v === 1) {
+    return (
+      <div className="flex h-full min-h-0 flex-col justify-end">
+        <p className="text-[8px] text-gray-400 font-mono mb-2">{visual.poEvents7d}</p>
+        <div className="flex items-end gap-1.5 h-16">
+          {[35, 55, 40, 70, 50, 85, 60].map((h, j) => (
+            <div
+              key={j}
+              className="flex-1 rounded-t-sm bg-gradient-to-t from-[#139ED4]/30 to-[#139ED4]/60"
+              style={{ height: `${h}%` }}
+            />
+          ))}
+        </div>
+        <div className="mt-2 flex text-[7px] text-gray-500 gap-1">
+          <span>{visual.erp}</span>
+          <span>→</span>
+          <span>{visual.inxora}</span>
+        </div>
+      </div>
+    );
+  }
+  if (v === 2) {
+    return (
+      <div className="flex h-full min-h-0 items-center justify-center">
+        <div className="relative w-full h-20">
+          <div className="absolute left-2 top-1/2 -translate-y-1/2 w-6 h-6 rounded-lg bg-slate-200 border" />
+          <div className="absolute left-10 top-1/2 -translate-y-1/2 w-2 h-0.5 bg-gray-300" />
+          <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-10 h-10 rounded-2xl bg-gradient-to-br from-[#D90E8C]/20 to-[#139ED4]/20 border border-white shadow-sm flex items-center justify-center text-[8px] font-mono text-[#171D4C]/70">
+            INX
+          </div>
+          <div className="absolute right-8 top-1/2 -translate-y-1/2 w-2 h-0.5 bg-gray-300" />
+          <div className="absolute right-1 top-1/2 -translate-y-1/2 w-7 h-6 rounded bg-emerald-100/80 border border-emerald-200" />
+        </div>
+      </div>
+    );
+  }
+  if (v === 3) {
+    return (
+      <div className="flex h-full min-h-0 flex-col justify-between">
+        <div className="flex -space-x-1 justify-center pt-0.5">
+          {['S', 'T', 'C'].map((c, j) => (
+            <div
+              key={j}
+              className="w-7 h-7 rounded-full border-2 border-white bg-gradient-to-br from-slate-200 to-slate-100 flex items-center justify-center text-[8px] font-mono"
+            >
+              {c}
+            </div>
+          ))}
+        </div>
+        <div className="mx-auto mt-1.5 h-2.5 w-0.5 shrink-0 rounded-full bg-gradient-to-b from-[#D90E8C]/30 to-[#139ED4]/30" />
+        <div className="mt-1.5 text-center text-[7px] font-mono text-[#771A53] bg-rose-50/90 border border-rose-100/80 rounded-md py-0.5 px-1.5">
+          {visual.riskRules}
+        </div>
+      </div>
+    );
+  }
+  if (v === 4) {
+    /* aspect-square en 3 filas crecía con el ancho del card y desbordaba el h-36; caja fija centrada */
+    return (
+      <div className="flex h-full w-full min-h-0 min-w-0 items-center justify-center overflow-hidden">
+        <div className="grid h-[4.5rem] w-[4.5rem] shrink-0 grid-cols-3 grid-rows-3 gap-1">
+          {Array.from({ length: 9 }).map((_, j) => (
+            <div
+              key={j}
+              className="min-h-0 min-w-0 rounded-sm bg-gradient-to-br from-gray-200/50 to-white border border-white/50"
+            />
+          ))}
+        </div>
+      </div>
+    );
+  }
+  return (
+    <div className="flex h-full min-h-0 flex-col justify-center">
+      <div className="space-y-1.5">
+        {[0, 1, 2].map((j) => (
+          <div key={j} className="flex gap-2 text-[7px]">
+            <div className="h-1.5 w-10 rounded bg-gray-200" />
+            <div className="h-1.5 flex-1 rounded bg-gray-200/50" />
+            <div className="h-1.5 w-4 rounded bg-[#88D4E4]/40" />
+          </div>
+        ))}
+        <div className="h-1 w-full rounded bg-[#139ED4]/20 mt-1" />
+      </div>
+    </div>
+  );
+}
 
 const FeaturesSection: React.FC = () => {
+  const { copy } = useI18nCopy();
+  const p = copy.platform;
+  const vcopy = p.visual;
+
   return (
-    <section className="py-20 sm:py-32 bg-white relative overflow-hidden">
-      {/* Background Aura */}
-      <div className="absolute top-0 right-0 w-full h-full bg-gradient-to-b from-[#88D4E4]/5 to-transparent pointer-events-none"></div>
-
-      <div className="container px-4 mx-auto relative z-10">
-        <div className="text-center max-w-3xl mx-auto mb-16 sm:mb-24">
-          <span className="inline-block font-mono text-[10px] sm:text-xs text-[#139ED4] tracking-[0.1em] uppercase border border-[#139ED4]/20 bg-[#139ED4]/5 px-3 py-1.5 rounded-full mb-6">
-            02 · La plataforma
+    <section
+      id="plataforma"
+      className="py-16 sm:py-24 bg-white border-b border-gray-100"
+    >
+      <div className="container px-4 sm:px-5 mx-auto max-w-6xl">
+        <header className="text-center max-w-2xl mx-auto">
+          <span className="inline-block text-[10px] sm:text-xs font-medium text-rose-900/90 border border-rose-200/90 bg-rose-50/90 rounded-full px-3 py-1.5 shadow-sm">
+            {p.tag}
           </span>
-          <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight text-[#171D4C] uppercase leading-[1.1] mb-6">
-            Un sistema operativo para Compras.<br/> <em className="text-gray-400 font-medium not-italic">Diseñado para la industria.</em>
+          <h2 className="mt-4 sm:mt-5 font-display text-2xl sm:text-3xl md:text-[1.9rem] font-medium tracking-tight text-gray-900 leading-tight">
+            {p.title}
           </h2>
-          <p className="text-lg text-gray-500 leading-relaxed max-w-2xl mx-auto">
-            Seis módulos integrados que cubren todo el ciclo de vida del proveedor, con un CRM dedicado por cliente para tu relación comercial.
+          <p className="mt-4 text-[15px] sm:text-base text-gray-500 leading-relaxed">
+            {p.sub}
           </p>
-        </div>
-
-        {/* Bento Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 auto-rows-[minmax(280px,auto)]">
-          
-          {/* Card 1: Registro (Large) */}
-          <div className="col-span-1 md:col-span-2 lg:col-span-2 border border-gray-100 bg-white rounded-3xl p-8 sm:p-10 shadow-lg shadow-black/5 hover:shadow-xl hover:shadow-black/10 transition-all duration-300 relative overflow-hidden group">
-            <div className="absolute top-0 right-0 w-64 h-64 bg-gradient-to-bl from-[#139ED4]/10 to-transparent rounded-full blur-3xl -mr-10 -mt-10 group-hover:scale-110 transition-transform duration-700"></div>
-            <div className="w-14 h-14 rounded-2xl bg-[#139ED4]/10 text-[#139ED4] flex items-center justify-center mb-6 border border-[#139ED4]/20">
-              <span className="material-symbols-rounded text-3xl">assignment_ind</span>
-            </div>
-            <h4 className="text-2xl font-bold text-[#171D4C] mb-3">Registro y evaluación</h4>
-            <p className="text-gray-500 leading-relaxed max-w-md">Alta digital con KYC, documentos, certificaciones y scoring automático basado en desempeño histórico.</p>
+          <div className="mt-8 flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center">
+            <a
+              href="#cta"
+              className="inline-flex items-center justify-center gap-2 rounded-lg px-5 py-2.5 text-sm font-medium bg-[#1A1A1A] text-white border border-[#1A1A1A] hover:bg-gray-800 transition-colors"
+            >
+              {p.ctaPrimary}
+            </a>
+            <a
+              href="#como"
+              className="inline-flex items-center justify-center gap-2 rounded-lg px-5 py-2.5 text-sm font-medium bg-white text-gray-800 border border-gray-200 hover:border-gray-300 transition-colors"
+            >
+              {p.ctaSecondary}
+            </a>
           </div>
+        </header>
 
-          {/* Card 2: Órdenes (Small) */}
-          <div className="col-span-1 lg:col-span-1 border border-gray-100 bg-white rounded-3xl p-8 sm:p-10 shadow-lg shadow-black/5 hover:shadow-xl hover:shadow-black/10 transition-all duration-300 relative overflow-hidden group">
-            <div className="w-14 h-14 rounded-2xl bg-[#171D4C]/5 text-[#171D4C] flex items-center justify-center mb-6 border border-[#171D4C]/10">
-              <span className="material-symbols-rounded text-3xl">shopping_cart_checkout</span>
-            </div>
-            <h4 className="text-xl font-bold text-[#171D4C] mb-3">Órdenes de compra</h4>
-            <p className="text-gray-500 leading-relaxed text-sm">Flujo completo de OC con aprobaciones, versionado, integración a ERP y trazabilidad hasta recepción.</p>
-          </div>
-
-          {/* Card 3: Contratos (Small) */}
-          <div className="col-span-1 lg:col-span-1 border border-gray-100 bg-white rounded-3xl p-8 sm:p-10 shadow-lg shadow-black/5 hover:shadow-xl hover:shadow-black/10 transition-all duration-300 relative overflow-hidden group">
-            <div className="w-14 h-14 rounded-2xl bg-[#771A53]/5 text-[#771A53] flex items-center justify-center mb-6 border border-[#771A53]/10">
-              <span className="material-symbols-rounded text-3xl">history_edu</span>
-            </div>
-            <h4 className="text-xl font-bold text-[#171D4C] mb-3">Contratos activos</h4>
-            <p className="text-gray-500 leading-relaxed text-sm">Repositorio con alertas de vencimiento, cláusulas indexadas, SLAs monitoreados y renegociación guiada.</p>
-          </div>
-
-          {/* Card 4: Pagos (Large) */}
-          <div className="col-span-1 md:col-span-2 lg:col-span-2 border border-gray-100 bg-white rounded-3xl p-8 sm:p-10 shadow-lg shadow-black/5 hover:shadow-xl hover:shadow-black/10 transition-all duration-300 relative overflow-hidden group">
-            <div className="absolute bottom-0 right-0 w-64 h-64 bg-gradient-to-tl from-emerald-400/10 to-transparent rounded-full blur-3xl -mr-10 -mb-10 group-hover:scale-110 transition-transform duration-700"></div>
-            <div className="w-14 h-14 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center mb-6 border border-emerald-100">
-              <span className="material-symbols-rounded text-3xl">payments</span>
-            </div>
-            <h4 className="text-2xl font-bold text-[#171D4C] mb-3">Pagos y conciliación</h4>
-            <p className="text-gray-500 leading-relaxed max-w-md">Matching de facturas contra OC y contrato, ciclo de aprobación y conciliación bancaria al cierre.</p>
-          </div>
-
-          {/* Card 5: Riesgos (Large) */}
-          <div className="col-span-1 md:col-span-2 lg:col-span-2 border border-[#D90E8C]/10 bg-white rounded-3xl p-8 sm:p-10 shadow-lg shadow-black/5 hover:shadow-xl hover:shadow-black/10 transition-all duration-300 relative overflow-hidden group">
-            <div className="absolute top-0 left-0 w-64 h-64 bg-gradient-to-br from-[#D90E8C]/10 to-transparent rounded-full blur-3xl -ml-10 -mt-10 group-hover:scale-110 transition-transform duration-700"></div>
-            <div className="w-14 h-14 rounded-2xl bg-[#D90E8C]/10 text-[#D90E8C] flex items-center justify-center mb-6 border border-[#D90E8C]/20">
-              <span className="material-symbols-rounded text-3xl">policy</span>
-            </div>
-            <h4 className="text-2xl font-bold text-[#171D4C] mb-3">Riesgos y compliance</h4>
-            <p className="text-gray-500 leading-relaxed max-w-md">Radar de riesgo financiero, operativo y reputacional. Alertas tempranas y planes de mitigación.</p>
-          </div>
-
-          {/* Card 6: CRM (Small) */}
-          <div className="col-span-1 lg:col-span-1 border border-gray-100 bg-[#171D4C] rounded-3xl p-8 sm:p-10 shadow-xl shadow-black/10 hover:shadow-2xl hover:shadow-black/20 transition-all duration-300 relative overflow-hidden group text-white">
-            <div className="absolute top-0 right-0 w-64 h-64 bg-gradient-to-bl from-[#139ED4]/30 to-transparent rounded-full blur-3xl -mr-10 -mt-10 group-hover:scale-110 transition-transform duration-700"></div>
-            <div className="w-14 h-14 rounded-2xl bg-white/10 text-white flex items-center justify-center mb-6 border border-white/20">
-              <span className="material-symbols-rounded text-3xl">hub</span>
-            </div>
-            <h4 className="text-xl font-bold text-white mb-3">CRM por cliente</h4>
-            <p className="text-gray-300 leading-relaxed text-sm">Cada cliente tiene su propio espacio para gestionar la relación: contactos, actividades, pipeline.</p>
-          </div>
-
-        </div>
+        <ul className="mt-14 sm:mt-16 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 list-none p-0 m-0 items-stretch">
+          {p.items.map((item, i) => (
+            <li
+              key={item.title}
+              className="flex min-h-0 flex-col border border-gray-200/80 rounded-2xl bg-white p-5 sm:p-6 shadow-[0_1px_3px_rgba(0,0,0,0.04)] hover:shadow-md hover:border-gray-200 transition-shadow duration-300 h-full"
+            >
+              <h3 className="shrink-0 text-base sm:text-lg font-medium text-gray-900 leading-snug text-left">
+                {item.title}
+              </h3>
+              <p className="mt-2.5 shrink-0 min-h-[4.25rem] sm:min-h-[4.75rem] text-sm text-gray-500 leading-relaxed text-left">
+                {item.body}
+              </p>
+              <div className="mt-auto flex min-h-0 w-full flex-col pt-4">
+                <a
+                  href="#cta"
+                  className="inline-flex shrink-0 items-center gap-1 text-sm font-medium text-gray-800 hover:text-[#D90E8C] transition-colors group w-fit"
+                >
+                  {p.learnMore}
+                  <span className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform">
+                    <NorthEastIcon />
+                  </span>
+                </a>
+                <div className="mt-3 w-full" aria-hidden>
+                  <div className="h-36 w-full min-h-0 overflow-hidden rounded-xl border border-gray-200/90 bg-gradient-to-b from-slate-50/95 to-white p-3">
+                    <PlatformVisual index={i} visual={vcopy} />
+                  </div>
+                </div>
+              </div>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );

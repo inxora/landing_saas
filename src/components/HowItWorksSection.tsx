@@ -1,90 +1,64 @@
 import React from 'react';
+import { useI18nCopy } from '../context/I18nContext';
 
 const HowItWorksSection: React.FC = () => {
+  const { copy } = useI18nCopy();
+  const s = copy.steps;
+
   return (
-    <section className="py-20 sm:py-32 bg-[#F9FAFB] border-b border-gray-100 relative overflow-hidden" id="como">
-      {/* Background Aura */}
-      <div className="absolute bottom-0 left-0 w-full h-full bg-gradient-to-t from-[#139ED4]/5 to-transparent pointer-events-none"></div>
-
-      <div className="container px-4 mx-auto relative z-10">
-        <div className="text-center max-w-3xl mx-auto mb-16 sm:mb-24">
-          <span className="inline-block font-mono text-[10px] sm:text-xs text-[#139ED4] tracking-[0.1em] uppercase border border-[#139ED4]/20 bg-[#139ED4]/5 px-3 py-1.5 rounded-full mb-6">
-            03 · Cómo funciona
-          </span>
-          <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight text-[#171D4C] uppercase leading-[1.1] mb-6">
-            En 4 pasos, tu área de compras <em className="text-[#139ED4] not-italic font-semibold">queda centralizada.</em>
-          </h2>
-          <p className="text-lg text-gray-500 leading-relaxed max-w-2xl mx-auto">
-            Implementación guiada por un Customer Success dedicado. La mayoría de clientes está operando en menos de 30 días.
-          </p>
-        </div>
-
-        <div className="relative max-w-5xl mx-auto">
-          {/* Connecting Line (Desktop Only) */}
-          <div className="hidden lg:block absolute top-12 left-[10%] right-[10%] h-[2px] border-t-2 border-dashed border-gray-200 z-0"></div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-6 relative z-10">
-            
-            {/* Step 1 */}
-            <div className="bg-[#F9FAFB] lg:bg-transparent text-center px-2">
-              <div className="relative mx-auto w-24 h-24 mb-6">
-                <div className="absolute inset-0 bg-white border-2 border-[#171D4C] rounded-2xl shadow-xl shadow-black/5 rotate-3 transition-transform hover:rotate-6"></div>
-                <div className="absolute inset-0 bg-white border border-gray-100 rounded-2xl flex items-center justify-center text-[#171D4C]">
-                  <span className="material-symbols-rounded text-4xl">upload_file</span>
-                </div>
-                <div className="absolute -top-3 -right-3 w-8 h-8 rounded-full bg-[#D90E8C] text-white flex items-center justify-center font-mono text-xs font-bold border-2 border-[#F9FAFB] lg:border-white shadow-sm">
-                  01
-                </div>
+    <section className="how-steps-section relative py-16 sm:py-24 border-b border-gray-200/60 overflow-hidden" id="como">
+      <div className="how-steps-bg" aria-hidden />
+      <div className="container px-4 sm:px-5 mx-auto max-w-6xl relative z-[1]">
+        <div className="how-steps-card rounded-3xl bg-white shadow-[0_24px_64px_-16px_rgba(23,29,76,0.12),0_4px_16px_-6px_rgba(23,29,76,0.08)] border border-white/60 px-5 py-8 sm:px-8 sm:py-10 md:px-10 md:py-12">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-12 lg:items-start">
+            {/* Columna izquierda: intro + CTAs */}
+            <div className="text-center lg:text-left max-w-lg mx-auto lg:mx-0">
+              <span className="inline-block text-[10px] sm:text-xs font-medium text-[#4a1d3d] tracking-wide border border-[#f0b8d4] bg-rose-50/90 rounded-full px-3.5 py-1.5 shadow-sm">
+                {s.tag}
+              </span>
+              <h2 className="mt-4 sm:mt-5 font-display text-2xl sm:text-3xl md:text-[1.9rem] font-medium tracking-tight text-gray-900 leading-[1.15]">
+                {s.title}
+              </h2>
+              <p className="mt-4 text-[15px] sm:text-base text-gray-500 leading-relaxed">
+                {s.sub}
+              </p>
+              <div className="mt-7 flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center lg:justify-start">
+                <a
+                  href="#plataforma"
+                  className="inline-flex items-center justify-center gap-2 rounded-2xl px-5 py-3 text-sm font-medium bg-[#1A1A1A] text-white border border-[#1A1A1A] hover:bg-gray-800 transition-colors"
+                >
+                  {s.ctaPrimary}
+                </a>
+                <a
+                  href="#plataforma"
+                  className="inline-flex items-center justify-center gap-2 rounded-2xl px-5 py-3 text-sm font-medium bg-white text-gray-800 border border-gray-200 hover:border-gray-300 transition-colors"
+                >
+                  {s.ctaSecondary}
+                </a>
               </div>
-              <h3 className="text-xl font-bold text-[#171D4C] mb-3">Importas tus proveedores</h3>
-              <p className="text-sm text-gray-500 leading-relaxed">Subes tu base desde Excel, ERP o conectas vía API. Nosotros normalizamos y deduplicamos.</p>
             </div>
 
-            {/* Step 2 */}
-            <div className="bg-[#F9FAFB] lg:bg-transparent text-center px-2">
-              <div className="relative mx-auto w-24 h-24 mb-6">
-                <div className="absolute inset-0 bg-white border-2 border-[#139ED4] rounded-2xl shadow-xl shadow-black/5 -rotate-3 transition-transform hover:-rotate-6"></div>
-                <div className="absolute inset-0 bg-white border border-gray-100 rounded-2xl flex items-center justify-center text-[#139ED4]">
-                  <span className="material-symbols-rounded text-4xl">fact_check</span>
+            {/* Columna derecha: pasos en lista vertical */}
+            <div className="space-y-0 max-w-xl mx-auto lg:max-w-none lg:mx-0 w-full">
+              {s.list.map((step, i) => (
+                <div
+                  key={step.label}
+                  className={`${i > 0 ? 'mt-8 pt-8 border-t border-gray-100' : ''}`}
+                >
+                  <span
+                    className="inline-block text-[11px] sm:text-xs font-medium uppercase tracking-wider text-[#771A53] bg-rose-100/90 border border-rose-200/80 rounded-md px-2.5 py-1"
+                  >
+                    {step.label}
+                  </span>
+                  <h3 className="mt-3 text-lg sm:text-xl font-medium text-gray-900 leading-snug text-left">
+                    {step.title}
+                  </h3>
+                  <p className="mt-2.5 text-sm sm:text-[15px] text-gray-500 leading-relaxed text-left">
+                    {step.body}
+                  </p>
                 </div>
-                <div className="absolute -top-3 -right-3 w-8 h-8 rounded-full bg-[#171D4C] text-white flex items-center justify-center font-mono text-xs font-bold border-2 border-[#F9FAFB] lg:border-white shadow-sm">
-                  02
-                </div>
-              </div>
-              <h3 className="text-xl font-bold text-[#171D4C] mb-3">Activas la evaluación</h3>
-              <p className="text-sm text-gray-500 leading-relaxed">Defines criterios de scoring y los proveedores completan su perfil digital de forma autónoma.</p>
+              ))}
             </div>
-
-            {/* Step 3 */}
-            <div className="bg-[#F9FAFB] lg:bg-transparent text-center px-2">
-              <div className="relative mx-auto w-24 h-24 mb-6">
-                <div className="absolute inset-0 bg-white border-2 border-[#771A53] rounded-2xl shadow-xl shadow-black/5 rotate-3 transition-transform hover:rotate-6"></div>
-                <div className="absolute inset-0 bg-white border border-gray-100 rounded-2xl flex items-center justify-center text-[#771A53]">
-                  <span className="material-symbols-rounded text-4xl">shopping_bag</span>
-                </div>
-                <div className="absolute -top-3 -right-3 w-8 h-8 rounded-full bg-[#139ED4] text-white flex items-center justify-center font-mono text-xs font-bold border-2 border-[#F9FAFB] lg:border-white shadow-sm">
-                  03
-                </div>
-              </div>
-              <h3 className="text-xl font-bold text-[#171D4C] mb-3">Operas las compras</h3>
-              <p className="text-sm text-gray-500 leading-relaxed">Emites órdenes, apruebas contratos y ejecutas pagos. Todo queda trazado y auditable.</p>
-            </div>
-
-            {/* Step 4 */}
-            <div className="bg-[#F9FAFB] lg:bg-transparent text-center px-2">
-              <div className="relative mx-auto w-24 h-24 mb-6">
-                <div className="absolute inset-0 bg-white border-2 border-[#D90E8C] rounded-2xl shadow-xl shadow-black/5 -rotate-3 transition-transform hover:-rotate-6"></div>
-                <div className="absolute inset-0 bg-white border border-gray-100 rounded-2xl flex items-center justify-center text-[#D90E8C]">
-                  <span className="material-symbols-rounded text-4xl">monitoring</span>
-                </div>
-                <div className="absolute -top-3 -right-3 w-8 h-8 rounded-full bg-[#771A53] text-white flex items-center justify-center font-mono text-xs font-bold border-2 border-[#F9FAFB] lg:border-white shadow-sm">
-                  04
-                </div>
-              </div>
-              <h3 className="text-xl font-bold text-[#171D4C] mb-3">Mides y optimizas</h3>
-              <p className="text-sm text-gray-500 leading-relaxed">Reportes ejecutivos, alertas de riesgo y un CRM para fortalecer a tus mejores aliados.</p>
-            </div>
-
           </div>
         </div>
       </div>

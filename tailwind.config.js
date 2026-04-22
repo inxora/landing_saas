@@ -14,8 +14,9 @@ export default {
         'brand-fuchsia':'#D90E8C',
       },
       fontFamily: {
-        sans: ['AnisettePetit', 'Oswald', 'Futura', 'system-ui', 'sans-serif'],
-        mono: ['JetBrains Mono', 'ui-monospace', 'monospace'],
+        sans: ['Inter', 'system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'sans-serif'],
+        display: ['"Anisette Petite"', '"Anisette Petit"', 'Outfit', 'Inter', 'sans-serif'],
+        mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', 'monospace'],
       },
     },
   },
