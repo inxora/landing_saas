@@ -5,7 +5,9 @@ import React, {
   useRef,
   useState,
 } from 'react';
+import { inxoraWhatsAppUrl } from '../constants/whatsapp';
 import { useI18nCopy } from '../context/I18nContext';
+
 function MenuIcon() {
   return (
     <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden>
@@ -64,6 +66,8 @@ function LangSwitch({ className = '' }: { className?: string }) {
   );
 }
 
+const NAV_HREFS = ['#producto', '#plataforma', '#como', '#resultados', '#precios'] as const;
+
 const Nav: React.FC = () => {
   const { copy } = useI18nCopy();
   const navRef = useRef<HTMLElement | null>(null);
@@ -109,29 +113,40 @@ const Nav: React.FC = () => {
     };
   }, [menuOpen, closeMenu]);
 
+  const navItems = [
+    { href: NAV_HREFS[0], label: copy.nav.product },
+    { href: NAV_HREFS[1], label: copy.nav.platform },
+    { href: NAV_HREFS[2], label: copy.nav.how },
+    { href: NAV_HREFS[3], label: copy.nav.results },
+    { href: NAV_HREFS[4], label: copy.nav.pricing },
+  ];
+
   return (
     <nav ref={navRef} id="top" className="top nav--flow" aria-label={copy.nav.ariaLabelNav}>
       <div className="container nav--flow-surface">
         <a href="#top" className="logo">
           <img src="/assets/inxora-logo.png" alt="INXORA" />
         </a>
-        <ul>
-          <li>
-            <a href="#producto">{copy.nav.product}</a>
-          </li>
-          <li>
-            <a href="#como">{copy.nav.how}</a>
-          </li>
-          <li>
-            <a href="#precios">{copy.nav.pricing}</a>
-          </li>
+        <ul className="nav-main-links">
+          {navItems.map((item) => (
+            <li key={item.href}>
+              <a href={item.href} className="nav-link">
+                {item.label}
+              </a>
+            </li>
+          ))}
         </ul>
         <div className="cta-wrap">
           <LangSwitch className="flow-lang--desktop" />
           <a href="#" className="btn btn-ghost btn-login">
             {copy.nav.login}
           </a>
-          <a href="#cta" className="btn btn-primary btn-demo">
+          <a
+            href={inxoraWhatsAppUrl(copy.whatsapp.demo)}
+            className="btn btn-primary btn-demo"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
             {copy.nav.cta}
           </a>
           <button
@@ -162,27 +177,34 @@ const Nav: React.FC = () => {
             aria-modal="true"
             aria-label={copy.nav.ariaLabelNav}
             style={{
-              top: headerHeight,
-              maxHeight: `min(72vh, calc(100dvh - ${headerHeight}px))`,
+              top: headerHeight + 8,
+              maxHeight: `min(72vh, calc(100dvh - ${headerHeight}px - 8px - 0.75rem - env(safe-area-inset-bottom, 0px)))`,
             }}
           >
             <div className="nav-mobile-panel-inner">
-              <a href="#producto" className="nav-mobile-link" onClick={closeMenu}>
-                {copy.nav.product}
-              </a>
-              <a href="#como" className="nav-mobile-link" onClick={closeMenu}>
-                {copy.nav.how}
-              </a>
-              <a href="#precios" className="nav-mobile-link" onClick={closeMenu}>
-                {copy.nav.pricing}
-              </a>
+              {navItems.map((item) => (
+                <a
+                  key={item.href}
+                  href={item.href}
+                  className="nav-mobile-link"
+                  onClick={closeMenu}
+                >
+                  {item.label}
+                </a>
+              ))}
               <div className="nav-mobile-lang">
                 <LangSwitch />
               </div>
               <a href="#" className="btn btn-ghost nav-mobile-btn nav-mobile-btn--first" onClick={closeMenu}>
                 {copy.nav.login}
               </a>
-              <a href="#cta" className="btn btn-primary nav-mobile-btn" onClick={closeMenu}>
+              <a
+                href={inxoraWhatsAppUrl(copy.whatsapp.demo)}
+                className="btn btn-primary nav-mobile-btn"
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={closeMenu}
+              >
                 {copy.nav.cta}
               </a>
             </div>

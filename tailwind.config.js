@@ -7,11 +7,12 @@ export default {
   theme: {
     extend: {
       colors: {
-        'brand-blue':   '#139ED4',
-        'brand-sky':    '#88D4E4',
+        /* SaaS: navy + vino (landing comercial usa cian/fucsia) */
+        'brand-blue':   '#171D4C',
+        'brand-sky':    '#9d8494',
         'brand-navy':   '#171D4C',
         'brand-wine':   '#771A53',
-        'brand-fuchsia':'#D90E8C',
+        'brand-fuchsia':'#771A53',
       },
       fontFamily: {
         sans: ['Inter', 'system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'sans-serif'],

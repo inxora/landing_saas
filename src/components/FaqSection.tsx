@@ -11,10 +11,13 @@ const FaqSection: React.FC = () => {
   };
 
   return (
-    <section className="py-20 sm:py-32 bg-white border-b border-gray-100" id="faq">
+    <section
+      className="py-20 sm:py-32 bg-gradient-to-b from-white via-[#faf9fc] to-[#f4f3f8] border-b border-[#e4e8f0]"
+      id="faq"
+    >
       <div className="container px-4 mx-auto max-w-4xl">
         <div className="text-center mb-16 sm:mb-20">
-          <span className="inline-block font-mono text-[10px] sm:text-xs text-[#139ED4] tracking-[0.08em] border border-[#139ED4]/20 bg-white px-3 py-1.5 rounded-full mb-6">
+          <span className="inline-block font-mono text-[10px] sm:text-xs text-[#171D4C] tracking-[0.08em] border border-[#171D4C]/18 bg-white px-3 py-1.5 rounded-full mb-6">
             {f.tag}
           </span>
           <h2 className="font-display text-2xl sm:text-3xl font-medium tracking-tight text-[#171D4C] leading-[1.1]">
@@ -28,8 +31,8 @@ const FaqSection: React.FC = () => {
               key={index}
               className={`border rounded-2xl transition-all duration-300 overflow-hidden ${
                 openIndex === index
-                  ? 'border-[#139ED4] bg-white shadow-lg shadow-[#139ED4]/5'
-                  : 'border-gray-200 bg-[#F9FAFB] hover:border-gray-300 hover:bg-white'
+                  ? 'border-[#171D4C] bg-white shadow-lg shadow-[#171D4C]/8'
+                  : 'border-[#171D4C]/12 bg-[#f4f3f8] hover:border-[#171D4C]/22 hover:bg-white'
               }`}
             >
               <button
@@ -46,7 +49,7 @@ const FaqSection: React.FC = () => {
                 </span>
                 <span
                   className={`material-symbols-rounded transition-transform duration-300 ${
-                    openIndex === index ? 'rotate-180 text-[#139ED4]' : 'text-gray-400'
+                    openIndex === index ? 'rotate-180 text-[#771A53]' : 'text-gray-400'
                   }`}
                 >
                   keyboard_arrow_down

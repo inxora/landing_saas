@@ -3,6 +3,8 @@ import { useI18nCopy } from '../context/I18nContext';
 import { INXORA_GOOGLE_MAPS_PLACE_URL, inxoraGoogleMapsEmbedSrc } from '../constants/googleMaps';
 
 const LIBRO_RECLAMACIONES_URL = 'https://www.inxora.com/libro-de-reclamaciones';
+/** Archivo en `public/Libro de Reclamaciones.PNG` (Vite sirve `public/` en la raíz del sitio) */
+const LIBRO_RECLAMACIONES_IMG = `/${encodeURIComponent('Libro de Reclamaciones.PNG')}`;
 
 const EMPRESA_HREFS = ['#producto', '#cta', '#como', '#precios'] as const;
 const CATEGORIA_HREFS = ['#plataforma', '#plataforma', '#plataforma', '#plataforma'] as const;
@@ -67,7 +69,7 @@ function IconLinkedIn() {
 
 function NavTitle({ children }: { children: React.ReactNode }) {
   return (
-    <h2 className="font-display text-base font-semibold text-[#171D4C] m-0 tracking-tight after:content-[''] after:block after:w-10 after:h-[3px] after:mt-2 after:rounded-sm after:bg-gradient-to-r after:from-[#139ED4] after:to-[#D90E8C]">
+    <h2 className="font-display text-base font-semibold text-[#171D4C] m-0 tracking-tight after:content-[''] after:block after:w-10 after:h-[3px] after:mt-2 after:rounded-sm after:bg-gradient-to-r after:from-[#171D4C] after:to-[#771A53]">
       {children}
     </h2>
   );
@@ -92,22 +94,22 @@ const Footer: React.FC = () => {
             <p className="text-sm text-gray-600 leading-relaxed max-w-[20rem] m-0">{f.blurb}</p>
             <ul className="m-0 p-0 list-none flex flex-col gap-3 text-sm text-gray-700">
               <li className="flex items-start gap-3">
-                <IconPhone className="shrink-0 mt-0.5 text-[#139ED4]" />
-                <a href="tel:+51913087207" className="hover:text-[#D90E8C] transition-colors">
+                <IconPhone className="shrink-0 mt-0.5 text-[#171D4C]" />
+                <a href="tel:+51913087207" className="hover:text-[#771A53] transition-colors">
                   {f.phone}
                 </a>
               </li>
               <li className="flex items-start gap-3">
-                <IconMail className="shrink-0 mt-0.5 text-[#139ED4]" />
-                <a href="mailto:contacto@inxora.com" className="hover:text-[#D90E8C] transition-colors break-all">
+                <IconMail className="shrink-0 mt-0.5 text-[#171D4C]" />
+                <a href="mailto:contacto@inxora.com" className="hover:text-[#771A53] transition-colors break-all">
                   {f.email}
                 </a>
               </li>
               <li className="flex items-start gap-3">
-                <IconLocation className="shrink-0 mt-0.5 text-[#139ED4]" />
+                <IconLocation className="shrink-0 mt-0.5 text-[#171D4C]" />
                 <a
                   href={INXORA_GOOGLE_MAPS_PLACE_URL}
-                  className="hover:text-[#D90E8C] transition-colors"
+                  className="hover:text-[#771A53] transition-colors"
                   target="_blank"
                   rel="noopener noreferrer"
                 >
@@ -126,7 +128,7 @@ const Footer: React.FC = () => {
               />
               <a
                 href={INXORA_GOOGLE_MAPS_PLACE_URL}
-                className="text-sm font-semibold text-[#139ED4] self-start hover:text-[#D90E8C] transition-colors"
+                className="text-sm font-semibold text-[#171D4C] self-start hover:text-[#771A53] transition-colors"
                 target="_blank"
                 rel="noopener noreferrer"
               >
@@ -169,7 +171,7 @@ const Footer: React.FC = () => {
             <ul className="m-0 p-0 list-none flex flex-col gap-3 text-sm text-gray-600">
               {f.empresa.map((label, i) => (
                 <li key={label}>
-                  <a href={EMPRESA_HREFS[i]!} className="hover:text-[#D90E8C] transition-colors">
+                  <a href={EMPRESA_HREFS[i]!} className="hover:text-[#771A53] transition-colors">
                     {label}
                   </a>
                 </li>
@@ -182,7 +184,7 @@ const Footer: React.FC = () => {
             <ul className="m-0 p-0 list-none flex flex-col gap-3 text-sm text-gray-600">
               {f.categorias.map((label, i) => (
                 <li key={label}>
-                  <a href={CATEGORIA_HREFS[i]!} className="hover:text-[#D90E8C] transition-colors">
+                  <a href={CATEGORIA_HREFS[i]!} className="hover:text-[#771A53] transition-colors">
                     {label}
                   </a>
                 </li>
@@ -195,7 +197,7 @@ const Footer: React.FC = () => {
             <ul className="m-0 p-0 list-none flex flex-col gap-3 text-sm text-gray-600">
               {f.enlaces.map((label, i) => (
                 <li key={label}>
-                  <a href={ENLACE_HREFS[i]!} className="hover:text-[#D90E8C] transition-colors">
+                  <a href={ENLACE_HREFS[i]!} className="hover:text-[#771A53] transition-colors">
                     {label}
                   </a>
                 </li>
@@ -209,11 +211,9 @@ const Footer: React.FC = () => {
                 rel="noopener noreferrer"
               >
                 <img
-                  src="/libro_reclamaciones.png"
+                  src={LIBRO_RECLAMACIONES_IMG}
                   alt={f.libroAlt}
-                  className="block w-full max-w-[180px] h-auto object-contain"
-                  width={180}
-                  height={80}
+                  className="block w-full max-w-[200px] h-auto object-contain"
                   loading="lazy"
                   decoding="async"
                 />

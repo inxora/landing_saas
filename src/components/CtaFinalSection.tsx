@@ -1,9 +1,11 @@
 import React from 'react';
+import { inxoraWhatsAppUrl } from '../constants/whatsapp';
 import { useI18nCopy } from '../context/I18nContext';
 
 const CtaFinalSection: React.FC = () => {
   const { copy } = useI18nCopy();
   const c = copy.cta;
+  const w = copy.whatsapp;
 
   return (
     <section
@@ -23,28 +25,24 @@ const CtaFinalSection: React.FC = () => {
         <h2 className="mt-4 sm:mt-5 font-display text-2xl sm:text-3xl md:text-[2.05rem] font-medium tracking-tight text-[#171D4C] leading-[1.15] text-balance max-w-3xl mx-auto">
           {c.h2Line1}
           <br />
-          <em className="not-italic text-[#D90E8C] font-medium">{c.h2Em}</em>
+          <em className="not-italic text-[#771A53] font-medium">{c.h2Em}</em>
         </h2>
 
         <p className="mt-4 text-[15px] sm:text-base text-gray-500 leading-relaxed text-balance max-w-2xl mx-auto">
           {c.p}
         </p>
 
-        <div className="mt-7 sm:mt-8 flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center items-stretch sm:items-center sm:justify-center max-w-md sm:max-w-none mx-auto">
+        <div className="mt-7 sm:mt-8 flex justify-center">
           <a
-            href={`mailto:contacto@inxora.com?subject=${c.mailtoSubjectDemo}`}
-            className="btn btn-lg flow-cta flow-cta--primary justify-center shadow-lg shadow-black/8 w-full sm:w-auto sm:min-w-[200px] group"
+            href={inxoraWhatsAppUrl(w.demo)}
+            className="btn btn-lg flow-cta flow-cta--primary justify-center shadow-lg shadow-black/8 w-full max-w-sm sm:w-auto sm:min-w-[220px] group"
+            target="_blank"
+            rel="noopener noreferrer"
           >
             {c.cta1}
             <span className="material-symbols-rounded text-[20px] ml-0.5 transition-transform group-hover:translate-x-0.5">
               arrow_forward
             </span>
-          </a>
-          <a
-            href={`mailto:contacto@inxora.com?subject=${c.mailtoSubjectOnePager}`}
-            className="btn btn-lg flow-cta flow-cta--secondary justify-center w-full sm:w-auto sm:min-w-[200px]"
-          >
-            {c.cta2}
           </a>
         </div>
       </div>

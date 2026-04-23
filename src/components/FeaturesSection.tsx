@@ -1,10 +1,7 @@
 import React from 'react';
+import { inxoraWhatsAppUrl } from '../constants/whatsapp';
 import { useI18nCopy } from '../context/I18nContext';
 import type { PlatformVisualCopy } from '../i18n/saasCopy';
-
-function NorthEastIcon() {
-  return <span className="material-symbols-rounded text-base leading-none text-[#171D4C]">north_east</span>;
-}
 
 /** Mini-visuales abstractos (referencia “screenshot” en cada tarjeta) */
 function PlatformVisual({ index, visual }: { index: number; visual: PlatformVisualCopy }) {
@@ -13,12 +10,12 @@ function PlatformVisual({ index, visual }: { index: number; visual: PlatformVisu
     return (
       <div className="flex h-full min-h-0 flex-col gap-2">
         <div className="h-1.5 w-2/3 rounded bg-gray-200/80" />
-        <div className="h-7 rounded-md border border-dashed border-[#139ED4]/30 bg-white flex items-center px-2 text-[8px] text-gray-400">
+        <div className="h-7 rounded-md border border-dashed border-[#171D4C]/22 bg-white flex items-center px-2 text-[8px] text-gray-400">
           {visual.rucLine}
         </div>
         <div className="flex gap-1.5">
           <div className="h-5 flex-1 rounded bg-white border border-gray-200" />
-          <div className="h-5 w-8 rounded bg-[#139ED4]/20" />
+          <div className="h-5 w-8 rounded bg-[#171D4C]/18" />
         </div>
         <div className="h-1.5 w-1/2 rounded bg-gray-200/60 mt-auto" />
       </div>
@@ -32,7 +29,7 @@ function PlatformVisual({ index, visual }: { index: number; visual: PlatformVisu
           {[35, 55, 40, 70, 50, 85, 60].map((h, j) => (
             <div
               key={j}
-              className="flex-1 rounded-t-sm bg-gradient-to-t from-[#139ED4]/30 to-[#139ED4]/60"
+              className="flex-1 rounded-t-sm bg-gradient-to-t from-[#771A53]/28 to-[#771A53]/48"
               style={{ height: `${h}%` }}
             />
           ))}
@@ -49,9 +46,9 @@ function PlatformVisual({ index, visual }: { index: number; visual: PlatformVisu
     return (
       <div className="flex h-full min-h-0 items-center justify-center">
         <div className="relative w-full h-20">
-          <div className="absolute left-2 top-1/2 -translate-y-1/2 w-6 h-6 rounded-lg bg-slate-200 border" />
+          <div className="absolute left-2 top-1/2 -translate-y-1/2 w-6 h-6 rounded-lg bg-[#eef0f6] border border-[#171D4C]/12" />
           <div className="absolute left-10 top-1/2 -translate-y-1/2 w-2 h-0.5 bg-gray-300" />
-          <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-10 h-10 rounded-2xl bg-gradient-to-br from-[#D90E8C]/20 to-[#139ED4]/20 border border-white shadow-sm flex items-center justify-center text-[8px] font-mono text-[#171D4C]/70">
+          <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-10 h-10 rounded-2xl bg-gradient-to-br from-[#771A53]/18 to-[#171D4C]/14 border border-white shadow-sm flex items-center justify-center text-[8px] font-mono text-[#171D4C]/70">
             INX
           </div>
           <div className="absolute right-8 top-1/2 -translate-y-1/2 w-2 h-0.5 bg-gray-300" />
@@ -67,14 +64,14 @@ function PlatformVisual({ index, visual }: { index: number; visual: PlatformVisu
           {['S', 'T', 'C'].map((c, j) => (
             <div
               key={j}
-              className="w-7 h-7 rounded-full border-2 border-white bg-gradient-to-br from-slate-200 to-slate-100 flex items-center justify-center text-[8px] font-mono"
+              className="w-7 h-7 rounded-full border-2 border-white bg-gradient-to-br from-[#e4e8f0] to-[#f4f3f8] flex items-center justify-center text-[8px] font-mono text-[#2a3163]"
             >
               {c}
             </div>
           ))}
         </div>
-        <div className="mx-auto mt-1.5 h-2.5 w-0.5 shrink-0 rounded-full bg-gradient-to-b from-[#D90E8C]/30 to-[#139ED4]/30" />
-        <div className="mt-1.5 text-center text-[7px] font-mono text-[#771A53] bg-rose-50/90 border border-rose-100/80 rounded-md py-0.5 px-1.5">
+        <div className="mx-auto mt-1.5 h-2.5 w-0.5 shrink-0 rounded-full bg-gradient-to-b from-[#771A53]/35 to-[#171D4C]/25" />
+        <div className="mt-1.5 text-center text-[7px] font-mono text-[#771A53] bg-[#771A53]/[0.07] border border-[#771A53]/15 rounded-md py-0.5 px-1.5">
           {visual.riskRules}
         </div>
       </div>
@@ -102,10 +99,10 @@ function PlatformVisual({ index, visual }: { index: number; visual: PlatformVisu
           <div key={j} className="flex gap-2 text-[7px]">
             <div className="h-1.5 w-10 rounded bg-gray-200" />
             <div className="h-1.5 flex-1 rounded bg-gray-200/50" />
-            <div className="h-1.5 w-4 rounded bg-[#88D4E4]/40" />
+            <div className="h-1.5 w-4 rounded bg-[#9d8494]/45" />
           </div>
         ))}
-        <div className="h-1 w-full rounded bg-[#139ED4]/20 mt-1" />
+        <div className="h-1 w-full rounded bg-[#171D4C]/14 mt-1" />
       </div>
     </div>
   );
@@ -115,15 +112,16 @@ const FeaturesSection: React.FC = () => {
   const { copy } = useI18nCopy();
   const p = copy.platform;
   const vcopy = p.visual;
+  const w = copy.whatsapp;
 
   return (
     <section
       id="plataforma"
-      className="py-16 sm:py-24 bg-white border-b border-gray-100"
+      className="py-16 sm:py-24 bg-gradient-to-b from-white to-[#f6f5f9] border-b border-[#e4e8f0]"
     >
       <div className="container px-4 sm:px-5 mx-auto max-w-6xl">
         <header className="text-center max-w-2xl mx-auto">
-          <span className="inline-block text-[10px] sm:text-xs font-medium text-rose-900/90 border border-rose-200/90 bg-rose-50/90 rounded-full px-3 py-1.5 shadow-sm">
+          <span className="inline-block text-[10px] sm:text-xs font-medium text-[#171D4C] border border-[#171D4C]/15 bg-[#171D4C]/[0.04] rounded-full px-3 py-1.5 shadow-sm">
             {p.tag}
           </span>
           <h2 className="mt-4 sm:mt-5 font-display text-2xl sm:text-3xl md:text-[1.9rem] font-medium tracking-tight text-gray-900 leading-tight">
@@ -134,8 +132,10 @@ const FeaturesSection: React.FC = () => {
           </p>
           <div className="mt-8 flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center">
             <a
-              href="#cta"
+              href={inxoraWhatsAppUrl(w.expert)}
               className="inline-flex items-center justify-center gap-2 rounded-lg px-5 py-2.5 text-sm font-medium bg-[#1A1A1A] text-white border border-[#1A1A1A] hover:bg-gray-800 transition-colors"
+              target="_blank"
+              rel="noopener noreferrer"
             >
               {p.ctaPrimary}
             </a>
@@ -161,18 +161,21 @@ const FeaturesSection: React.FC = () => {
                 {item.body}
               </p>
               <div className="mt-auto flex min-h-0 w-full flex-col pt-4">
-                <a
-                  href="#cta"
-                  className="inline-flex shrink-0 items-center gap-1 text-sm font-medium text-gray-800 hover:text-[#D90E8C] transition-colors group w-fit"
-                >
-                  {p.learnMore}
-                  <span className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform">
-                    <NorthEastIcon />
-                  </span>
-                </a>
-                <div className="mt-3 w-full" aria-hidden>
-                  <div className="h-36 w-full min-h-0 overflow-hidden rounded-xl border border-gray-200/90 bg-gradient-to-b from-slate-50/95 to-white p-3">
-                    <PlatformVisual index={i} visual={vcopy} />
+                <div className="w-full">
+                  <div className="h-36 w-full min-h-0 overflow-hidden rounded-xl border border-[#171D4C]/10 bg-gradient-to-b from-[#eef0f6]/95 to-white">
+                    {item.image ? (
+                      <img
+                        src={item.image}
+                        alt={item.title}
+                        className="h-full w-full object-cover object-top"
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    ) : (
+                      <div className="h-full p-3">
+                        <PlatformVisual index={i} visual={vcopy} />
+                      </div>
+                    )}
                   </div>
                 </div>
               </div>

@@ -13,7 +13,9 @@ export type Copy = {
   doc: { title: string; description: string };
   nav: {
     product: string;
+    platform: string;
     how: string;
+    results: string;
     pricing: string;
     login: string;
     cta: string;
@@ -54,9 +56,9 @@ export type Copy = {
     sub: string;
     ctaPrimary: string;
     ctaSecondary: string;
-    learnMore: string;
     visual: PlatformVisualCopy;
-    items: { title: string; body: string }[];
+    /** `image`: ruta bajo `public/` (p. ej. `/capturas/kyc.png`). Si falta, se usa el mini-visual CSS. */
+    items: { title: string; body: string; image?: string }[];
   };
   problem: {
     tag: string;
@@ -76,6 +78,11 @@ export type Copy = {
     perMonth: string;
     popular: string;
     commission: string;
+    sliderRegion: string;
+    sliderRole: string;
+    sliderPrev: string;
+    sliderNext: string;
+    sliderDot: string;
     plans: {
       id: 'starter' | 'growth' | 'enterprise';
       codeLabel: string;
@@ -93,9 +100,14 @@ export type Copy = {
     h2Em: string;
     p: string;
     cta1: string;
-    cta2: string;
-    mailtoSubjectDemo: string;
-    mailtoSubjectOnePager: string;
+  };
+  /** Mensajes prellenados para wa.me (+51 913 087 207) según el CTA */
+  whatsapp: {
+    demo: string;
+    expert: string;
+    sales: string;
+    modules: string;
+    platformDetail: string;
   };
   footer: {
     blurb: string;
@@ -125,7 +137,9 @@ const es: Copy = {
   },
   nav: {
     product: 'Producto',
+    platform: 'Plataforma',
     how: 'Cómo funciona',
+    results: 'Resultados',
     pricing: 'Precios',
     login: 'Iniciar sesión',
     cta: 'Solicitar demo',
@@ -188,7 +202,6 @@ const es: Copy = {
     sub: 'Más allá de un repositorio de proveedores: reglas, integraciones, analítica y trazabilidad con la seguridad que exige un entorno B2B industrial.',
     ctaPrimary: 'Hablar con un experto',
     ctaSecondary: 'Explorar módulos',
-    learnMore: 'Saber más',
     visual: {
       rucLine: 'RUC / proveedor',
       poEvents7d: 'Eventos de OC (7d)',
@@ -277,6 +290,11 @@ const es: Copy = {
     perMonth: '/ mes',
     popular: 'Más popular',
     commission: 'Comisión:',
+    sliderRegion: 'Planes de precios',
+    sliderRole: 'carrusel',
+    sliderPrev: 'Plan anterior',
+    sliderNext: 'Plan siguiente',
+    sliderDot: 'Ir al plan',
     plans: [
       {
         id: 'starter',
@@ -340,9 +358,13 @@ const es: Copy = {
     h2Em: 'Empieza a operar con INXORA.',
     p: 'Agenda una demo con nuestro equipo. Te mostramos la plataforma con datos de tu industria y te damos un plan de implementación concreto.',
     cta1: 'Solicitar demo',
-    cta2: 'Descargar one-pager',
-    mailtoSubjectDemo: 'Solicitar%20demo%20INXORA',
-    mailtoSubjectOnePager: 'One-pager%20INXORA',
+  },
+  whatsapp: {
+    demo: 'Hola INXORA, me interesa solicitar una demo de la plataforma para gestión de proveedores industriales.',
+    expert: 'Hola INXORA, quiero hablar con un experto sobre INXORA para mi equipo de compras.',
+    sales: 'Hola INXORA, representamos a una organización grande y queremos hablar con ventas / plan Enterprise.',
+    modules: 'Hola INXORA, quiero conocer los módulos y lo que ofrece la plataforma.',
+    platformDetail: 'Hola INXORA, necesito más detalle sobre cómo encaja INXORA en nuestra operación.',
   },
   footer: {
     blurb: 'Tu socio estratégico en suministros industriales y equipos de seguridad.',
@@ -379,7 +401,9 @@ const en: Copy = {
   },
   nav: {
     product: 'Product',
+    platform: 'Platform',
     how: 'How it works',
+    results: 'Results',
     pricing: 'Pricing',
     login: 'Log in',
     cta: 'Book a demo',
@@ -441,7 +465,6 @@ const en: Copy = {
     sub: 'Beyond a vendor database: business rules, integrations, analytics, and end-to-end traceability with the security and governance industrial B2B needs.',
     ctaPrimary: 'Talk to an expert',
     ctaSecondary: 'Explore the platform',
-    learnMore: 'Learn more',
     visual: {
       rucLine: 'TIN / vendor',
       poEvents7d: 'PO events (7d)',
@@ -530,6 +553,11 @@ const en: Copy = {
     perMonth: '/ month',
     popular: 'Most popular',
     commission: 'Commission:',
+    sliderRegion: 'Pricing plans',
+    sliderRole: 'carousel',
+    sliderPrev: 'Previous plan',
+    sliderNext: 'Next plan',
+    sliderDot: 'Go to plan',
     plans: [
       {
         id: 'starter',
@@ -593,9 +621,13 @@ const en: Copy = {
     h2Em: 'Start running on INXORA.',
     p: 'Book a demo with our team. We show the platform with data from your industry and a concrete implementation plan.',
     cta1: 'Request a demo',
-    cta2: 'Download one-pager',
-    mailtoSubjectDemo: 'INXORA%20demo%20request',
-    mailtoSubjectOnePager: 'INXORA%20one-pager',
+  },
+  whatsapp: {
+    demo: 'Hi INXORA, I would like to book a demo of your industrial vendor management platform.',
+    expert: 'Hi INXORA, I would like to speak with an expert about INXORA for our procurement team.',
+    sales: 'Hi INXORA, we are a larger organization and would like to speak with sales about Enterprise.',
+    modules: 'Hi INXORA, I would like to learn about the modules and what the platform offers.',
+    platformDetail: 'Hi INXORA, I need more detail on how INXORA fits our operations.',
   },
   footer: {
     blurb: 'Your strategic partner in industrial supplies and safety equipment.',
@@ -632,7 +664,9 @@ const pt: Copy = {
   },
   nav: {
     product: 'Produto',
+    platform: 'Plataforma',
     how: 'Como funciona',
+    results: 'Resultados',
     pricing: 'Preços',
     login: 'Entrar',
     cta: 'Agendar demo',
@@ -694,7 +728,6 @@ const pt: Copy = {
     sub: 'Além de um repositório de fornecedores: regras, integrações, análise e rastreabilidade com a segurança e governança que o B2B industrial exige.',
     ctaPrimary: 'Falar com um especialista',
     ctaSecondary: 'Explorar a plataforma',
-    learnMore: 'Saiba mais',
     visual: {
       rucLine: 'RUC / fornecedor',
       poEvents7d: 'Eventos de OC (7d)',
@@ -783,6 +816,11 @@ const pt: Copy = {
     perMonth: '/ mês',
     popular: 'Mais popular',
     commission: 'Comissão:',
+    sliderRegion: 'Planos e preços',
+    sliderRole: 'carrossel',
+    sliderPrev: 'Plano anterior',
+    sliderNext: 'Próximo plano',
+    sliderDot: 'Ir para o plano',
     plans: [
       {
         id: 'starter',
@@ -846,9 +884,13 @@ const pt: Copy = {
     h2Em: 'Comece a operar com a INXORA.',
     p: 'Agende uma demo. Mostramos a plataforma com o contexto do seu setor e um plano de implementação objetivo.',
     cta1: 'Solicitar demo',
-    cta2: 'Baixar one-pager',
-    mailtoSubjectDemo: 'Demo%20INXORA',
-    mailtoSubjectOnePager: 'One-pager%20INXORA',
+  },
+  whatsapp: {
+    demo: 'Olá INXORA, gostaria de solicitar uma demo da plataforma de gestão de fornecedores industriais.',
+    expert: 'Olá INXORA, quero falar com um especialista sobre a INXORA para nossa equipe de compras.',
+    sales: 'Olá INXORA, somos uma organização maior e queremos falar com vendas / plano Enterprise.',
+    modules: 'Olá INXORA, quero conhecer os módulos e o que a plataforma oferece.',
+    platformDetail: 'Olá INXORA, preciso de mais detalhes sobre como a INXORA se encaixa na nossa operação.',
   },
   footer: {
     blurb: 'Seu parceiro estratégico em fornecimentos industriais e equipamentos de segurança.',

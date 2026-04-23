@@ -2,9 +2,9 @@ import React from 'react';
 import { useI18nCopy } from '../context/I18nContext';
 
 const icons = [
-  { icon: 'visibility_off', color: 'rgba(217,14,140,0.1)', border: 'border-[#D90E8C]/20', i: 'text-[#D90E8C]' },
+  { icon: 'visibility_off', color: 'rgba(119,26,83,0.1)', border: 'border-[#771A53]/25', i: 'text-[#771A53]' },
   { icon: 'receipt_long', color: 'rgba(178,107,0,0.12)', border: 'border-[#b26b00]/25', i: 'text-[#b26b00]' },
-  { icon: 'sync_disabled', color: 'rgba(19,158,212,0.1)', border: 'border-[#139ED4]/25', i: 'text-[#139ED4]' },
+  { icon: 'sync_disabled', color: 'rgba(23,29,76,0.08)', border: 'border-[#171D4C]/22', i: 'text-[#171D4C]' },
   { icon: 'crisis_alert', color: 'rgba(119,26,83,0.1)', border: 'border-[#771A53]/25', i: 'text-[#771A53]' },
 ];
 
@@ -22,25 +22,25 @@ const ProblemSection: React.FC = () => {
   const pr = copy.problem;
   return (
     <section
-      className="py-20 sm:py-32 border-b border-[#e4e8f0] bg-gradient-to-b from-[#f8fafc] via-white to-[#fafbfc]"
+      className="py-20 sm:py-32 border-b border-[#e4e8f0] bg-gradient-to-b from-[#eef0f6] via-white to-[#f4f3f8]"
       id="producto"
     >
       <div className="container px-4 mx-auto max-w-[1200px]">
         <div className="text-center max-w-3xl mx-auto mb-16 sm:mb-24">
-          <span className="inline-block font-mono text-[10px] sm:text-xs text-[#139ED4] tracking-[0.08em] border border-[#139ED4]/20 bg-white px-3 py-1.5 rounded-full mb-6">
+          <span className="inline-block font-mono text-[10px] sm:text-xs text-[#171D4C] tracking-[0.08em] border border-[#171D4C]/18 bg-white px-3 py-1.5 rounded-full mb-6">
             {pr.tag}
           </span>
           <h2 className="font-display text-2xl sm:text-3xl md:text-4xl font-medium tracking-tight text-[#171D4C] leading-[1.1] mb-6">
             {pr.h2Line1}
             <br />{' '}
-            <em className="text-[#D90E8C] not-italic font-medium">{pr.h2Em}</em>
+            <em className="text-[#771A53] not-italic font-medium">{pr.h2Em}</em>
           </h2>
           <p className="text-lg text-[#4b5563] leading-relaxed max-w-2xl mx-auto">{pr.p}</p>
         </div>
 
         <div className="flex flex-col lg:flex-row gap-12 lg:gap-20 items-center">
           <div className="w-full lg:w-1/2 relative">
-            <div className="absolute inset-0 bg-gradient-to-tr from-[#D90E8C]/12 via-[#88D4E4]/25 to-[#139ED4]/10 blur-3xl rounded-full scale-90 -z-10" aria-hidden />
+            <div className="absolute inset-0 bg-gradient-to-tr from-[#771A53]/12 via-[#171D4C]/10 to-[#171D4C]/06 blur-3xl rounded-full scale-90 -z-10" aria-hidden />
 
             <div className="relative border border-white/90 bg-white/65 backdrop-blur-xl p-6 sm:p-8 rounded-2xl shadow-[0_12px_40px_-16px_rgba(23,29,76,0.14)] ring-1 ring-[#171D4C]/[0.06] aspect-[4/3] w-full">
               <span className="absolute top-4 left-6 font-mono text-[10px] text-[#6b7290] tracking-wide">
@@ -50,27 +50,27 @@ const ProblemSection: React.FC = () => {
                 {pr.tiles.map((tile, idx) => {
                   const tClass =
                     idx === 1
-                      ? 'border border-[#D90E8C]/25 bg-[rgba(217,14,140,0.07)] text-[#771A53]'
+                      ? 'border border-[#771A53]/28 bg-[rgba(119,26,83,0.08)] text-[#771A53]'
                       : idx === 3
                         ? 'border border-[#771A53]/20 bg-[rgba(119,26,83,0.06)] text-[#771A53]'
                         : idx === 4
-                          ? 'border border-[#88D4E4]/35 bg-[rgba(136,212,228,0.18)] text-[#171D4C]'
+                          ? 'border border-[#171D4C]/15 bg-[rgba(23,29,76,0.06)] text-[#171D4C]'
                           : idx === 5
-                            ? 'border border-[#D90E8C]/25 bg-[rgba(217,14,140,0.08)] text-[#771A53]'
-                            : 'border border-[#171D4C]/10 bg-[#f8fafc] text-[#2a3163]';
+                            ? 'border border-[#771A53]/28 bg-[rgba(119,26,83,0.09)] text-[#771A53]'
+                            : 'border border-[#171D4C]/10 bg-[#f4f3f8] text-[#2a3163]';
                   const ico = tileIcon[idx];
                   const icoC =
                     idx === 0
-                      ? 'text-[#139ED4]/50'
+                      ? 'text-[#171D4C]/45'
                       : idx === 1
-                        ? 'text-[#D90E8C]/70'
+                        ? 'text-[#771A53]/75'
                         : idx === 2
-                          ? 'text-[#139ED4]/45'
+                          ? 'text-[#171D4C]/40'
                           : idx === 3
                             ? 'text-[#b26b00]/80'
                             : idx === 4
-                              ? 'text-[#139ED4]/55'
-                              : 'text-[#D90E8C]/75';
+                              ? 'text-[#171D4C]/50'
+                              : 'text-[#771A53]/72';
                   const smHidden = idx === 2 || idx === 4 ? 'hidden sm:flex' : '';
                   return (
                     <div

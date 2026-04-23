@@ -5,11 +5,11 @@ const TWEAK_DEFAULTS = {
 };
 
 const swatches = [
-  { color: '#139ED4', title: 'Azul INXORA' },
-  { color: '#171D4C', title: 'Azul oscuro' },
-  { color: '#88D4E4', title: 'Celeste' },
+  { color: '#171D4C', title: 'Navy SaaS' },
   { color: '#771A53', title: 'Vino' },
-  { color: '#D90E8C', title: 'Fucsia' }
+  { color: '#5c1538', title: 'Vino profundo' },
+  { color: '#9d8494', title: 'Malva' },
+  { color: '#2a2442', title: 'Índigo' },
 ];
 
 const TweaksPanel: React.FC = () => {
@@ -18,7 +18,9 @@ const TweaksPanel: React.FC = () => {
 
   useEffect(() => {
     document.documentElement.style.setProperty('--accent', primaryColor);
-    document.documentElement.style.setProperty('--brand-blue', primaryColor);
+    document.documentElement.style.setProperty('--brand-wine', primaryColor);
+    document.documentElement.style.setProperty('--brand-fuchsia', primaryColor);
+    document.documentElement.style.setProperty('--risk', primaryColor);
   }, [primaryColor]);
 
   useEffect(() => {
@@ -70,7 +72,7 @@ const TweaksPanel: React.FC = () => {
         ))}
       </div>
       <div style={{ fontFamily: 'var(--mono)', fontSize: '10px', color: 'var(--muted)', marginTop: '12px', letterSpacing: '0.04em' }}>
-        Paleta oficial INXORA · activa los tweaks con el toggle superior.
+        Acento SaaS (vino por defecto) · no altera el navy estructural.
       </div>
     </div>
   );

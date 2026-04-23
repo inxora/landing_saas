@@ -1,4 +1,5 @@
 import React from 'react';
+import { inxoraWhatsAppUrl } from '../constants/whatsapp';
 import { useI18nCopy } from '../context/I18nContext';
 import DashboardMockup from './DashboardMockup';
 
@@ -29,8 +30,10 @@ const Hero: React.FC = () => {
             <span className="material-symbols-rounded text-[20px] ml-1">arrow_forward</span>
           </a>
           <a
-            href="#cta"
+            href={inxoraWhatsAppUrl(copy.whatsapp.demo)}
             className="btn btn-lg flow-cta flow-cta--secondary justify-center"
+            target="_blank"
+            rel="noopener noreferrer"
           >
             {copy.hero.ctaDemo}
           </a>
