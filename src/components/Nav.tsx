@@ -27,13 +27,12 @@ function CloseIcon() {
 }
 
 /** Orden = orden en la página; `id` en cada `<section>` (mismo criterio que landingpage_nuevo / scroll spy). */
-const NAV_SCROLL_SECTION_IDS = ['producto', 'plataforma', 'como', 'precios'] as const;
+const NAV_SCROLL_SECTION_IDS = ['producto', 'plataforma', 'como'] as const;
 
 const NAV_LINKS = [
   { to: '/#producto', sectionId: 'producto' },
   { to: '/#plataforma', sectionId: 'plataforma' },
   { to: '/#como', sectionId: 'como' },
-  { to: '/#precios', sectionId: 'precios' },
 ] as const;
 
 const Nav: React.FC = () => {
@@ -117,7 +116,6 @@ const Nav: React.FC = () => {
     { ...NAV_LINKS[0], label: copy.nav.product },
     { ...NAV_LINKS[1], label: copy.nav.platform },
     { ...NAV_LINKS[2], label: copy.nav.how },
-    { ...NAV_LINKS[3], label: copy.nav.pricing },
   ] as const;
 
   return (

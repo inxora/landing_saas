@@ -5,7 +5,6 @@ import ProblemSection from '../components/ProblemSection';
 import FeaturesSection from '../components/FeaturesSection';
 import HowItWorksSection from '../components/HowItWorksSection';
 import MetricsSection from '../components/MetricsSection';
-import PricingSection from '../components/PricingSection';
 import CtaFinalSection from '../components/CtaFinalSection';
 import Footer from '../components/Footer';
 
@@ -33,7 +32,6 @@ export default function LandingPage() {
       <FeaturesSection />
       <HowItWorksSection />
       <MetricsSection />
-      <PricingSection />
       <CtaFinalSection />
       <Footer />
     </main>
