@@ -30,12 +30,12 @@ const ProblemSection: React.FC = () => {
           <span className="inline-block font-mono text-[10px] sm:text-xs text-[#171D4C] tracking-[0.08em] border border-[#171D4C]/18 bg-white px-3 py-1.5 rounded-full mb-6">
             {pr.tag}
           </span>
-          <h2 className="font-display text-2xl sm:text-3xl md:text-4xl font-medium tracking-tight text-[#171D4C] leading-[1.1] mb-6">
+          <h2 className="section-heading text-[#171D4C] mb-6">
             {pr.h2Line1}
             <br />{' '}
             <em className="text-[#771A53] not-italic font-medium">{pr.h2Em}</em>
           </h2>
-          <p className="text-lg text-[#4b5563] leading-relaxed max-w-2xl mx-auto">{pr.p}</p>
+          <p className="section-lede text-[#4b5563] max-w-2xl mx-auto">{pr.p}</p>
         </div>
 
         <div className="flex flex-col lg:flex-row gap-12 lg:gap-20 items-center">

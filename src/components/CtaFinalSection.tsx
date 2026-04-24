@@ -22,13 +22,15 @@ const CtaFinalSection: React.FC = () => {
           </span>
         </div>
 
-        <h2 className="mt-4 sm:mt-5 font-display text-2xl sm:text-3xl md:text-[2.05rem] font-medium tracking-tight text-[#171D4C] leading-[1.15] text-balance max-w-3xl mx-auto">
+        <h2 className="section-heading mt-4 sm:mt-5 text-[#171D4C] text-balance max-w-3xl mx-auto">
           {c.h2Line1}
           <br />
-          <em className="not-italic text-[#771A53] font-medium">{c.h2Em}</em>
+          {c.h2Line2Lead}
+          <span className="text-[#771A53]">{c.h2Line2Brand}</span>
+          {c.h2Line2Suffix}
         </h2>
 
-        <p className="mt-4 text-[15px] sm:text-base text-gray-500 leading-relaxed text-balance max-w-2xl mx-auto">
+        <p className="section-lede mt-4 text-gray-500 text-balance max-w-2xl mx-auto">
           {c.p}
         </p>
 

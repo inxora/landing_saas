@@ -5,8 +5,10 @@ import React, {
   useRef,
   useState,
 } from 'react';
+import { Link } from 'react-router-dom';
 import { inxoraWhatsAppUrl } from '../constants/whatsapp';
 import { useI18nCopy } from '../context/I18nContext';
+import LanguageSelector from './LanguageSelector';
 
 function MenuIcon() {
   return (
@@ -24,57 +26,41 @@ function CloseIcon() {
   );
 }
 
-function LangSwitch({ className = '' }: { className?: string }) {
-  const { lang, setLang, copy } = useI18nCopy();
-  return (
-    <div
-      className={`flow-lang ${className}`.trim()}
-      role="group"
-      aria-label="Language / Idioma"
-    >
-      <button
-        type="button"
-        className={lang === 'es' ? 'is-active' : ''}
-        onClick={() => setLang('es')}
-        lang="es"
-      >
-        {copy.app.langShortEs}
-      </button>
-      <span className="flow-lang-sep" aria-hidden>
-        |
-      </span>
-      <button
-        type="button"
-        className={lang === 'en' ? 'is-active' : ''}
-        onClick={() => setLang('en')}
-        lang="en"
-      >
-        {copy.app.langShortEn}
-      </button>
-      <span className="flow-lang-sep" aria-hidden>
-        |
-      </span>
-      <button
-        type="button"
-        className={lang === 'pt' ? 'is-active' : ''}
-        onClick={() => setLang('pt')}
-        lang="pt-BR"
-      >
-        {copy.app.langShortPt}
-      </button>
-    </div>
-  );
-}
+/** Orden = orden en la página; `id` en cada `<section>` (mismo criterio que landingpage_nuevo / scroll spy). */
+const NAV_SCROLL_SECTION_IDS = ['producto', 'plataforma', 'como', 'precios'] as const;
 
-const NAV_HREFS = ['#producto', '#plataforma', '#como', '#resultados', '#precios'] as const;
+const NAV_LINKS = [
+  { to: '/#producto', sectionId: 'producto' },
+  { to: '/#plataforma', sectionId: 'plataforma' },
+  { to: '/#como', sectionId: 'como' },
+  { to: '/#precios', sectionId: 'precios' },
+] as const;
 
 const Nav: React.FC = () => {
   const { copy } = useI18nCopy();
   const navRef = useRef<HTMLElement | null>(null);
   const [menuOpen, setMenuOpen] = useState(false);
   const [headerHeight, setHeaderHeight] = useState(64);
+  const [activeSectionId, setActiveSectionId] = useState<string | null>(null);
+  const [scrolled, setScrolled] = useState(false);
 
   const closeMenu = useCallback(() => setMenuOpen(false), []);
+
+  const updateScrollState = useCallback(() => {
+    if (typeof window === 'undefined') return;
+    setScrolled(window.scrollY > 20);
+    const headerEl = navRef.current;
+    const headerH = headerEl?.offsetHeight ?? 96;
+    const triggerY = window.scrollY + headerH + 24;
+    let active: string | null = null;
+    for (const id of NAV_SCROLL_SECTION_IDS) {
+      const el = document.getElementById(id);
+      if (!el) continue;
+      const top = el.getBoundingClientRect().top + window.scrollY;
+      if (triggerY >= top) active = id;
+    }
+    setActiveSectionId(active);
+  }, []);
 
   useLayoutEffect(() => {
     const el = navRef.current;
@@ -113,31 +99,53 @@ const Nav: React.FC = () => {
     };
   }, [menuOpen, closeMenu]);
 
+  useEffect(() => {
+    updateScrollState();
+    window.addEventListener('scroll', updateScrollState, { passive: true });
+    window.addEventListener('resize', updateScrollState);
+    return () => {
+      window.removeEventListener('scroll', updateScrollState);
+      window.removeEventListener('resize', updateScrollState);
+    };
+  }, [updateScrollState]);
+
+  useEffect(() => {
+    updateScrollState();
+  }, [menuOpen, headerHeight, updateScrollState]);
+
   const navItems = [
-    { href: NAV_HREFS[0], label: copy.nav.product },
-    { href: NAV_HREFS[1], label: copy.nav.platform },
-    { href: NAV_HREFS[2], label: copy.nav.how },
-    { href: NAV_HREFS[3], label: copy.nav.results },
-    { href: NAV_HREFS[4], label: copy.nav.pricing },
-  ];
+    { ...NAV_LINKS[0], label: copy.nav.product },
+    { ...NAV_LINKS[1], label: copy.nav.platform },
+    { ...NAV_LINKS[2], label: copy.nav.how },
+    { ...NAV_LINKS[3], label: copy.nav.pricing },
+  ] as const;
 
   return (
-    <nav ref={navRef} id="top" className="top nav--flow" aria-label={copy.nav.ariaLabelNav}>
+    <nav
+      ref={navRef}
+      id="top"
+      className={`top nav--flow${scrolled ? ' nav--scrolled' : ''}`.trim()}
+      aria-label={copy.nav.ariaLabelNav}
+    >
       <div className="container nav--flow-surface">
-        <a href="#top" className="logo">
+        <Link to="/" className="logo">
           <img src="/assets/inxora-logo.png" alt="INXORA" />
-        </a>
+        </Link>
         <ul className="nav-main-links">
           {navItems.map((item) => (
-            <li key={item.href}>
-              <a href={item.href} className="nav-link">
+            <li key={item.to}>
+              <Link
+                to={item.to}
+                className={`nav-link${activeSectionId === item.sectionId ? ' is-active-section' : ''}`.trim()}
+                aria-current={activeSectionId === item.sectionId ? 'location' : undefined}
+              >
                 {item.label}
-              </a>
+              </Link>
             </li>
           ))}
         </ul>
         <div className="cta-wrap">
-          <LangSwitch className="flow-lang--desktop" />
+          <LanguageSelector placement="desktop" />
           <a href="#" className="btn btn-ghost btn-login">
             {copy.nav.login}
           </a>
@@ -183,17 +191,18 @@ const Nav: React.FC = () => {
           >
             <div className="nav-mobile-panel-inner">
               {navItems.map((item) => (
-                <a
-                  key={item.href}
-                  href={item.href}
-                  className="nav-mobile-link"
+                <Link
+                  key={item.to}
+                  to={item.to}
+                  className={`nav-mobile-link${activeSectionId === item.sectionId ? ' is-active-section' : ''}`.trim()}
+                  aria-current={activeSectionId === item.sectionId ? 'location' : undefined}
                   onClick={closeMenu}
                 >
                   {item.label}
-                </a>
+                </Link>
               ))}
               <div className="nav-mobile-lang">
-                <LangSwitch />
+                <LanguageSelector placement="mobile" />
               </div>
               <a href="#" className="btn btn-ghost nav-mobile-btn nav-mobile-btn--first" onClick={closeMenu}>
                 {copy.nav.login}

@@ -1,0 +1,9 @@
+# INXORA — landing SaaS (proveedores industriales)
+# Ajusta el dominio si publicas en otra URL base (p. ej. subdominio solo para la app).
+User-agent: *
+Allow: /
+
+# Si en este despliegue existiera /api/, bloquearía indexación de endpoints.
+Disallow: /api/
+
+Sitemap: https://www.inxora.com/sitemap.xml

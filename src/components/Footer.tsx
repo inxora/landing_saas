@@ -1,14 +1,27 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 import { useI18nCopy } from '../context/I18nContext';
 import { INXORA_GOOGLE_MAPS_PLACE_URL, inxoraGoogleMapsEmbedSrc } from '../constants/googleMaps';
+import { ROUTES } from '../routes/paths';
 
-const LIBRO_RECLAMACIONES_URL = 'https://www.inxora.com/libro-de-reclamaciones';
 /** Archivo en `public/Libro de Reclamaciones.PNG` (Vite sirve `public/` en la raíz del sitio) */
 const LIBRO_RECLAMACIONES_IMG = `/${encodeURIComponent('Libro de Reclamaciones.PNG')}`;
 
-const EMPRESA_HREFS = ['#producto', '#cta', '#como', '#precios'] as const;
-const CATEGORIA_HREFS = ['#plataforma', '#plataforma', '#plataforma', '#plataforma'] as const;
-const ENLACE_HREFS = ['#', '#', '#', '#', '#', '#'] as const;
+const EMPRESA_HREFS = [ROUTES.nosotros, ROUTES.contacto, '/#como', ROUTES.cotizaciones] as const;
+const CATEGORIA_HREFS = [
+  ROUTES.catalogo,
+  ROUTES.suministros,
+  ROUTES.seguridad,
+  ROUTES.herramientas,
+] as const;
+const ENLACE_HREFS = [
+  ROUTES.avisoLegal,
+  ROUTES.politicaPrivacidad,
+  ROUTES.politicaCookies,
+  ROUTES.terminos,
+  ROUTES.envios,
+  ROUTES.devoluciones,
+] as const;
 
 function IconLocation({ className = '' }: { className?: string }) {
   return (
@@ -85,13 +98,23 @@ const Footer: React.FC = () => {
 
   return (
     <footer className="bg-white border-t border-gray-100">
-      <div className="container max-w-6xl mx-auto px-4 sm:px-5 pt-16 sm:pt-20 pb-8">
-        <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-12 lg:gap-x-8 lg:gap-y-6 mb-12 lg:mb-14">
-          <div className="md:col-span-2 lg:col-span-4 flex flex-col gap-5 text-left min-w-0">
-            <a href="#top" className="inline-block">
-              <img src="/assets/inxora-logo.png" alt="INXORA" className="h-11 w-auto opacity-95" />
-            </a>
-            <p className="text-sm text-gray-600 leading-relaxed max-w-[20rem] m-0">{f.blurb}</p>
+      {/* Desktop: más ancho y márgenes laterales moderados; móvil/tablet sin cambiar lectura */}
+      <div className="w-full max-w-[min(100vw,1520px)] mx-auto px-4 sm:px-6 md:px-8 lg:px-10 xl:px-14 2xl:px-16 pt-12 sm:pt-16 pb-6 lg:pt-8 lg:pb-5">
+        {/* Fila 1: solo logo (desktop); en móvil sigue siendo lo primero */}
+        <div className="mb-6 lg:mb-5">
+          <Link to={ROUTES.home} className="inline-block leading-none">
+            <img
+              src="/assets/inxora-logo.png"
+              alt="INXORA"
+              className="h-12 w-auto sm:h-14 lg:h-[4.25rem] lg:max-h-[72px] opacity-95"
+            />
+          </Link>
+        </div>
+
+        {/* Fila 2: lg+ rejilla 12 cols — reparte el ancho sin hueco central; móvil: columna + rejilla de enlaces */}
+        <div className="flex flex-col gap-10 lg:grid lg:grid-cols-12 lg:items-start lg:gap-x-6 xl:gap-x-8 2xl:gap-x-10 lg:gap-y-0 mb-8 lg:mb-10">
+          <div className="flex flex-col gap-4 lg:gap-3 text-left min-w-0 lg:col-span-5">
+            <p className="text-sm text-gray-600 leading-relaxed max-w-[22rem] lg:max-w-none m-0">{f.blurb}</p>
             <ul className="m-0 p-0 list-none flex flex-col gap-3 text-sm text-gray-700">
               <li className="flex items-start gap-3">
                 <IconPhone className="shrink-0 mt-0.5 text-[#171D4C]" />
@@ -117,10 +140,10 @@ const Footer: React.FC = () => {
                 </a>
               </li>
             </ul>
-            <div className="flex flex-col gap-2 w-full max-w-[360px]">
+            <div className="flex flex-col gap-2 w-full max-w-[360px] lg:max-w-full">
               <iframe
                 title={f.mapIframeTitle}
-                className="w-full h-44 sm:h-48 border-0 rounded-lg bg-gray-100 shadow-sm"
+                className="w-full h-40 sm:h-44 lg:h-[9.5rem] border-0 rounded-lg bg-gray-100 shadow-sm"
                 src={mapSrc}
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
@@ -166,65 +189,62 @@ const Footer: React.FC = () => {
             </div>
           </div>
 
-          <nav className="min-w-0 lg:col-span-2 flex flex-col gap-4" aria-label={f.colEmpresa}>
-            <NavTitle>{f.colEmpresa}</NavTitle>
-            <ul className="m-0 p-0 list-none flex flex-col gap-3 text-sm text-gray-600">
-              {f.empresa.map((label, i) => (
-                <li key={label}>
-                  <a href={EMPRESA_HREFS[i]!} className="hover:text-[#771A53] transition-colors">
-                    {label}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </nav>
+          <div className="grid grid-cols-1 min-[480px]:grid-cols-2 gap-8 sm:gap-10 lg:contents">
+            <nav className="min-w-0 flex flex-col gap-3 lg:gap-2.5 lg:col-span-2" aria-label={f.colEmpresa}>
+              <NavTitle>{f.colEmpresa}</NavTitle>
+              <ul className="m-0 p-0 list-none flex flex-col gap-3 text-sm text-gray-600">
+                {f.empresa.map((label, i) => (
+                  <li key={label}>
+                    <Link to={EMPRESA_HREFS[i]!} className="hover:text-[#771A53] transition-colors">
+                      {label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
 
-          <nav className="min-w-0 lg:col-span-2 flex flex-col gap-4" aria-label={f.colCategorias}>
-            <NavTitle>{f.colCategorias}</NavTitle>
-            <ul className="m-0 p-0 list-none flex flex-col gap-3 text-sm text-gray-600">
-              {f.categorias.map((label, i) => (
-                <li key={label}>
-                  <a href={CATEGORIA_HREFS[i]!} className="hover:text-[#771A53] transition-colors">
-                    {label}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </nav>
+            <nav className="min-w-0 flex flex-col gap-3 lg:gap-2.5 lg:col-span-2" aria-label={f.colCategorias}>
+              <NavTitle>{f.colCategorias}</NavTitle>
+              <ul className="m-0 p-0 list-none flex flex-col gap-3 text-sm text-gray-600">
+                {f.categorias.map((label, i) => (
+                  <li key={label}>
+                    <Link to={CATEGORIA_HREFS[i]!} className="hover:text-[#771A53] transition-colors">
+                      {label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
 
-          <nav className="min-w-0 md:col-span-2 lg:col-span-4 flex flex-col gap-4" aria-label={f.colEnlaces}>
-            <NavTitle>{f.colEnlaces}</NavTitle>
-            <ul className="m-0 p-0 list-none flex flex-col gap-3 text-sm text-gray-600">
-              {f.enlaces.map((label, i) => (
-                <li key={label}>
-                  <a href={ENLACE_HREFS[i]!} className="hover:text-[#771A53] transition-colors">
-                    {label}
-                  </a>
-                </li>
-              ))}
-            </ul>
-            <div className="pt-4 mt-2 border-t border-rose-100/90 w-full max-w-[200px]">
-              <a
-                href={LIBRO_RECLAMACIONES_URL}
-                className="inline-block leading-none"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <img
-                  src={LIBRO_RECLAMACIONES_IMG}
-                  alt={f.libroAlt}
-                  className="block w-full max-w-[200px] h-auto object-contain"
-                  loading="lazy"
-                  decoding="async"
-                />
-              </a>
-            </div>
-          </nav>
+            <nav className="min-w-0 min-[480px]:col-span-2 flex flex-col gap-3 lg:gap-2.5 lg:col-span-3" aria-label={f.colEnlaces}>
+              <NavTitle>{f.colEnlaces}</NavTitle>
+              <ul className="m-0 p-0 list-none flex flex-col gap-3 text-sm text-gray-600">
+                {f.enlaces.map((label, i) => (
+                  <li key={label}>
+                    <Link to={ENLACE_HREFS[i]!} className="hover:text-[#771A53] transition-colors">
+                      {label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+              <div className="pt-3 mt-1 lg:pt-2 lg:mt-0 border-t border-rose-100/90 w-full max-w-[200px]">
+                <Link to={ROUTES.libroReclamaciones} className="inline-block leading-none">
+                  <img
+                    src={LIBRO_RECLAMACIONES_IMG}
+                    alt={f.libroAlt}
+                    className="block w-full max-w-[200px] h-auto object-contain"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </Link>
+              </div>
+            </nav>
+          </div>
         </div>
 
         <hr className="border-0 border-t border-gray-200 my-0" />
 
-        <div className="pt-6 flex flex-col sm:flex-row items-center sm:items-center justify-between gap-3 text-xs text-gray-500">
+        <div className="pt-4 lg:pt-3 flex flex-col sm:flex-row items-center sm:items-center justify-between gap-2 text-xs text-gray-500">
           <p className="m-0 text-center sm:text-left font-mono">
             © {y} INXORA. {f.rights}
           </p>

@@ -217,10 +217,10 @@ const PricingSection: React.FC = () => {
           <span className="inline-block font-mono text-[10px] sm:text-xs text-[#171D4C] tracking-[0.08em] border border-[#171D4C]/18 bg-white px-3 py-1.5 rounded-full mb-6">
             {p.tag}
           </span>
-          <h2 className="font-display text-xl sm:text-2xl md:text-3xl font-medium tracking-tight text-[#171D4C] leading-[1.2] mb-6">
+          <h2 className="section-heading text-[#171D4C] mb-6">
             {p.h2} <em className="text-[#771A53] not-italic font-medium">{p.h2em}</em>
           </h2>
-          <p className="text-base text-gray-500 leading-relaxed max-w-2xl mx-auto">{p.sub}</p>
+          <p className="section-lede text-gray-500 max-w-2xl mx-auto">{p.sub}</p>
         </div>
 
         <div

@@ -5,8 +5,13 @@ const ICONS = ['device_hub', 'sync', 'verified', 'event_available'] as const;
 const TONE: { ring: string; label: string; stat: string; icon: string }[] = [
   { ring: 'border-[#171D4C]/22', label: 'text-[#171D4C]', stat: 'text-[#171D4C]', icon: 'bg-[#171D4C]/10 text-[#171D4C]' },
   { ring: 'border-[#771A53]/28', label: 'text-[#771A53]', stat: 'text-[#771A53]', icon: 'bg-[#771A53]/12 text-[#771A53]' },
-  { ring: 'border-[#171D4C]/18', label: 'text-[#2a3163]', stat: 'text-[#171D4C]', icon: 'bg-[#171D4C]/08 text-[#171D4C]' },
-  { ring: 'border-emerald-200/80', label: 'text-emerald-950/90', stat: 'text-emerald-900', icon: 'bg-emerald-600/15 text-emerald-800' },
+  { ring: 'border-[#2a3163]/28', label: 'text-[#2a3163]', stat: 'text-[#2a3163]', icon: 'bg-[#2a3163]/10 text-[#2a3163]' },
+  {
+    ring: 'border-[#9d8494]/35',
+    label: 'text-[#5c4a58]',
+    stat: 'text-[#171D4C]',
+    icon: 'bg-[#9d8494]/18 text-[#171D4C] border border-[#9d8494]/30',
+  },
 ];
 
 const FLOAT: string[] = [
@@ -82,32 +87,19 @@ const MetricsSection: React.FC = () => {
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 lg:items-center">
-          <div className="order-2 lg:order-1 text-center lg:text-left max-w-xl mx-auto lg:mx-0">
+          <div className="order-1 text-center lg:text-left max-w-xl mx-auto lg:mx-0">
             <span className="inline-block text-[10px] sm:text-xs font-mono tracking-wider text-[#2a3163] border border-[#171D4C]/15 rounded-full px-3 py-1.5 bg-white shadow-sm">
               {m.tag}
             </span>
-            <h2 className="mt-5 sm:mt-6 font-display text-2xl sm:text-3xl md:text-[2.05rem] font-medium tracking-tight text-[#171D4C] leading-[1.15]">
-              {m.title}
+            <h2 className="section-heading mt-5 sm:mt-6 text-[#171D4C]">
+              {m.titleLead}
+              <span className="text-[#771A53]">{m.titleAccent}</span>
+              {m.titleSuffix ?? ''}
             </h2>
-            <p className="mt-4 text-[15px] sm:text-base text-gray-600 leading-relaxed">{m.sub}</p>
-            <div className="mt-8 flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center lg:justify-start">
-              <a
-                href="#producto"
-                className="inline-flex items-center justify-center gap-2 rounded-2xl px-6 py-3.5 text-sm font-medium bg-[#171D4C] text-white border border-[#171D4C] hover:bg-[#771A53] hover:border-[#771A53] transition-colors shadow-md"
-              >
-                {m.ctaPrimary}
-                <span className="material-symbols-rounded text-[20px]">arrow_forward</span>
-              </a>
-              <a
-                href="#plataforma"
-                className="inline-flex items-center justify-center gap-2 rounded-2xl px-6 py-3.5 text-sm font-medium bg-white text-[#171D4C] border border-[#171D4C]/14 hover:border-[#171D4C]/28 transition-colors"
-              >
-                {m.ctaSecondary}
-              </a>
-            </div>
+            <p className="section-lede mt-4 text-gray-600">{m.sub}</p>
           </div>
 
-          <div className="order-1 lg:order-2 w-full max-w-lg mx-auto lg:max-w-none">
+          <div className="order-2 w-full max-w-lg mx-auto lg:max-w-none">
             <div className="lg:hidden flex flex-col gap-3.5 w-full">
               {m.cards.map((c, i) => (
                 <ResultCard key={c.label} c={c} i={i} />

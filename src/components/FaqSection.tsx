@@ -20,7 +20,7 @@ const FaqSection: React.FC = () => {
           <span className="inline-block font-mono text-[10px] sm:text-xs text-[#171D4C] tracking-[0.08em] border border-[#171D4C]/18 bg-white px-3 py-1.5 rounded-full mb-6">
             {f.tag}
           </span>
-          <h2 className="font-display text-2xl sm:text-3xl font-medium tracking-tight text-[#171D4C] leading-[1.1]">
+          <h2 className="section-heading text-[#171D4C]">
             {f.h2} <em className="text-gray-400 font-medium not-italic">{f.h2em}</em>
           </h2>
         </div>

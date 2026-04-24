@@ -9,7 +9,15 @@ export type PlatformVisualCopy = {
   riskRules: string;
 };
 export type Copy = {
-  app: { skip: string; langShortEs: string; langShortEn: string; langShortPt: string };
+  app: {
+    skip: string;
+    backToHome: string;
+    openComplaintsBookForm: string;
+    langShortEs: string;
+    langShortEn: string;
+    langShortPt: string;
+    langAria: string;
+  };
   doc: { title: string; description: string };
   nav: {
     product: string;
@@ -24,7 +32,6 @@ export type Copy = {
     ariaLabelNav: string;
   };
   hero: {
-    eyebrow: string;
     h1Line1: string;
     h1Em: string;
     sub: string;
@@ -35,27 +42,30 @@ export type Copy = {
   };
   metrics: {
     tag: string;
-    title: string;
+    titleLead: string;
+    titleAccent: string;
+    titleSuffix?: string;
     sub: string;
-    ctaPrimary: string;
-    ctaSecondary: string;
     trust: string[];
     cards: { stat: string; label: string; desc: string }[];
   };
   steps: {
     tag: string;
-    title: string;
+    /** Inicio del titular en color vino (p. ej. «Tres pasos») */
+    titleAccent: string;
+    /** Resto del titular en navy */
+    titleRest: string;
     sub: string;
-    ctaPrimary: string;
-    ctaSecondary: string;
     list: { label: string; title: string; body: string }[];
   };
   platform: {
     tag: string;
-    title: string;
+    titleLead: string;
+    titleAccent: string;
+    /** Texto opcional después del acento (p. ej. “ apart” en inglés) */
+    titleSuffix?: string;
     sub: string;
     ctaPrimary: string;
-    ctaSecondary: string;
     visual: PlatformVisualCopy;
     /** `image`: ruta bajo `public/` (p. ej. `/capturas/kyc.png`). Si falta, se usa el mini-visual CSS. */
     items: { title: string; body: string; image?: string }[];
@@ -97,7 +107,9 @@ export type Copy = {
   cta: {
     badge: string;
     h2Line1: string;
-    h2Em: string;
+    h2Line2Lead: string;
+    h2Line2Brand: string;
+    h2Line2Suffix: string;
     p: string;
     cta1: string;
   };
@@ -106,8 +118,6 @@ export type Copy = {
     demo: string;
     expert: string;
     sales: string;
-    modules: string;
-    platformDetail: string;
   };
   footer: {
     blurb: string;
@@ -129,7 +139,15 @@ export type Copy = {
 };
 
 const es: Copy = {
-  app: { skip: 'Saltar al contenido', langShortEs: 'ES', langShortEn: 'EN', langShortPt: 'PT' },
+  app: {
+    skip: 'Saltar al contenido',
+    backToHome: '← Volver al inicio',
+    openComplaintsBookForm: 'Abrir formulario en inxora.com',
+    langShortEs: 'ES',
+    langShortEn: 'EN',
+    langShortPt: 'PT',
+    langAria: 'Seleccionar idioma',
+  },
   doc: {
     title: 'INXORA — Centraliza tus proveedores industriales',
     description:
@@ -148,7 +166,6 @@ const es: Copy = {
     ariaLabelNav: 'Navegación principal',
   },
   hero: {
-    eyebrow: 'SaaS B2B · Gestión de proveedores industriales',
     h1Line1: 'Control total sobre tus proveedores',
     h1Em: 'Sin Excel, sin riesgos ocultos.',
     sub: 'INXORA es el CRM diseñado para equipos de compras industriales. Centraliza evaluaciones, contratos y pagos en un solo panel. Recupera la trazabilidad de tu cadena de suministro hoy.',
@@ -160,10 +177,10 @@ const es: Copy = {
   },
   metrics: {
     tag: 'Sobre resultados con INXORA',
-    title: 'Plataforma con datos, diseñada para acelerar la compra industrial',
+    titleLead: 'Plataforma con datos, ',
+    titleAccent: 'diseñada para acelerar',
+    titleSuffix: ' la compra industrial',
     sub: 'Todo en un solo panel: reducción de ciclos, más proveedores evaluados, trazabilidad total y puesta en marcha en semanas, no en trimestres.',
-    ctaPrimary: 'Qué ofrecemos',
-    ctaSecondary: 'Saber más',
     trust: ['Metalcorp', 'Industrias B', 'Valtec', 'Nordika', 'Promind'],
     cards: [
       { stat: '−42%', label: 'Tiempo de ciclo de OC', desc: 'De la solicitud a la OC aprobada al proveedor.' },
@@ -174,10 +191,9 @@ const es: Copy = {
   },
   steps: {
     tag: 'Cómo funciona INXORA',
-    title: 'Tres pasos hacia el control de tus proveedores',
+    titleAccent: 'Tres pasos',
+    titleRest: ' hacia el control de tus proveedores',
     sub: 'De la carga de datos a la trazabilidad: te acompañamos con Customer Success. La mayoría de clientes queda en producción en menos de 30 días.',
-    ctaPrimary: 'Módulos',
-    ctaSecondary: 'Más detalle',
     list: [
       {
         label: 'Paso 1',
@@ -198,10 +214,10 @@ const es: Copy = {
   },
   platform: {
     tag: 'Plataforma',
-    title: 'Capacidades que hacen diferente a INXORA',
+    titleLead: 'Capacidades que hacen diferente a ',
+    titleAccent: 'INXORA',
     sub: 'Más allá de un repositorio de proveedores: reglas, integraciones, analítica y trazabilidad con la seguridad que exige un entorno B2B industrial.',
     ctaPrimary: 'Hablar con un experto',
-    ctaSecondary: 'Explorar módulos',
     visual: {
       rucLine: 'RUC / proveedor',
       poEvents7d: 'Eventos de OC (7d)',
@@ -355,7 +371,9 @@ const es: Copy = {
   cta: {
     badge: 'Demo guiada · 30 minutos',
     h2Line1: 'Deja de operar con Excel.',
-    h2Em: 'Empieza a operar con INXORA.',
+    h2Line2Lead: 'Empieza a operar con ',
+    h2Line2Brand: 'INXORA',
+    h2Line2Suffix: '.',
     p: 'Agenda una demo con nuestro equipo. Te mostramos la plataforma con datos de tu industria y te damos un plan de implementación concreto.',
     cta1: 'Solicitar demo',
   },
@@ -363,8 +381,6 @@ const es: Copy = {
     demo: 'Hola INXORA, me interesa solicitar una demo de la plataforma para gestión de proveedores industriales.',
     expert: 'Hola INXORA, quiero hablar con un experto sobre INXORA para mi equipo de compras.',
     sales: 'Hola INXORA, representamos a una organización grande y queremos hablar con ventas / plan Enterprise.',
-    modules: 'Hola INXORA, quiero conocer los módulos y lo que ofrece la plataforma.',
-    platformDetail: 'Hola INXORA, necesito más detalle sobre cómo encaja INXORA en nuestra operación.',
   },
   footer: {
     blurb: 'Tu socio estratégico en suministros industriales y equipos de seguridad.',
@@ -393,7 +409,15 @@ const es: Copy = {
 };
 
 const en: Copy = {
-  app: { skip: 'Skip to content', langShortEs: 'ES', langShortEn: 'EN', langShortPt: 'PT' },
+  app: {
+    skip: 'Skip to content',
+    backToHome: '← Back to home',
+    openComplaintsBookForm: 'Open the form on inxora.com',
+    langShortEs: 'ES',
+    langShortEn: 'EN',
+    langShortPt: 'PT',
+    langAria: 'Choose language',
+  },
   doc: {
     title: 'INXORA — Centralize your industrial suppliers',
     description:
@@ -412,7 +436,6 @@ const en: Copy = {
     ariaLabelNav: 'Main navigation',
   },
   hero: {
-    eyebrow: 'B2B SaaS · Industrial supplier management',
     h1Line1: 'Total control of your industrial suppliers',
     h1Em: 'No spreadsheets. No hidden risks.',
     sub: 'INXORA is the CRM for industrial procurement teams. Centralize assessments, contracts, and payments in one place—and restore end-to-end traceability across your supply chain.',
@@ -423,10 +446,10 @@ const en: Copy = {
   },
   metrics: {
     tag: 'Results with INXORA',
-    title: 'A data-driven platform built to speed up industrial procurement',
+    titleLead: 'A data-driven platform ',
+    titleAccent: 'built to speed up',
+    titleSuffix: ' industrial procurement',
     sub: 'All in one place: shorter cycles, more vetted suppliers, full traceability, and go-lives in weeks—not quarters.',
-    ctaPrimary: 'What we offer',
-    ctaSecondary: 'Learn more',
     trust: ['Metalcorp', 'Industrias B', 'Valtec', 'Nordika', 'Promind'],
     cards: [
       { stat: '−42%', label: 'PO cycle time', desc: 'From internal request to approved order to the vendor.' },
@@ -437,10 +460,9 @@ const en: Copy = {
   },
   steps: {
     tag: 'How INXORA works',
-    title: 'Three steps to full control of your suppliers',
+    titleAccent: 'Three steps',
+    titleRest: ' to full control of your suppliers',
     sub: 'From data onboarding to end-to-end traceability—with dedicated Customer Success. Most clients go live in under 30 days.',
-    ctaPrimary: 'Features',
-    ctaSecondary: 'Learn more',
     list: [
       {
         label: 'Step 1',
@@ -461,10 +483,11 @@ const en: Copy = {
   },
   platform: {
     tag: 'Platform',
-    title: 'Capabilities that set INXORA apart',
+    titleLead: 'Capabilities that set ',
+    titleAccent: 'INXORA',
+    titleSuffix: ' apart',
     sub: 'Beyond a vendor database: business rules, integrations, analytics, and end-to-end traceability with the security and governance industrial B2B needs.',
     ctaPrimary: 'Talk to an expert',
-    ctaSecondary: 'Explore the platform',
     visual: {
       rucLine: 'TIN / vendor',
       poEvents7d: 'PO events (7d)',
@@ -618,7 +641,9 @@ const en: Copy = {
   cta: {
     badge: 'Guided demo · 30 minutes',
     h2Line1: 'Stop working from spreadsheets.',
-    h2Em: 'Start running on INXORA.',
+    h2Line2Lead: 'Start running on ',
+    h2Line2Brand: 'INXORA',
+    h2Line2Suffix: '.',
     p: 'Book a demo with our team. We show the platform with data from your industry and a concrete implementation plan.',
     cta1: 'Request a demo',
   },
@@ -626,8 +651,6 @@ const en: Copy = {
     demo: 'Hi INXORA, I would like to book a demo of your industrial vendor management platform.',
     expert: 'Hi INXORA, I would like to speak with an expert about INXORA for our procurement team.',
     sales: 'Hi INXORA, we are a larger organization and would like to speak with sales about Enterprise.',
-    modules: 'Hi INXORA, I would like to learn about the modules and what the platform offers.',
-    platformDetail: 'Hi INXORA, I need more detail on how INXORA fits our operations.',
   },
   footer: {
     blurb: 'Your strategic partner in industrial supplies and safety equipment.',
@@ -656,7 +679,15 @@ const en: Copy = {
 };
 
 const pt: Copy = {
-  app: { skip: 'Pular para o conteúdo', langShortEs: 'ES', langShortEn: 'EN', langShortPt: 'PT' },
+  app: {
+    skip: 'Pular para o conteúdo',
+    backToHome: '← Voltar ao início',
+    openComplaintsBookForm: 'Abrir o formulário em inxora.com',
+    langShortEs: 'ES',
+    langShortEn: 'EN',
+    langShortPt: 'PT',
+    langAria: 'Selecionar idioma',
+  },
   doc: {
     title: 'INXORA — Centralize seus fornecedores industriais',
     description:
@@ -675,7 +706,6 @@ const pt: Copy = {
     ariaLabelNav: 'Navegação principal',
   },
   hero: {
-    eyebrow: 'SaaS B2B · Gestão de fornecedores industriais',
     h1Line1: 'Controle total dos seus fornecedores',
     h1Em: 'Sem planilhas, sem riscos invisíveis.',
     sub: 'A INXORA é o CRM feito para equipes de compras industriais. Centralize avaliações, contratos e pagamentos em um só painel. Recupere a rastreabilidade da cadeia de suprimentos hoje.',
@@ -686,10 +716,10 @@ const pt: Copy = {
   },
   metrics: {
     tag: 'Com a INXORA, resultados concretos',
-    title: 'Uma plataforma orientada a dados para acelerar a compra industrial',
+    titleLead: 'Uma plataforma orientada a dados ',
+    titleAccent: 'para acelerar',
+    titleSuffix: ' a compra industrial',
     sub: 'Tudo em um só painel: ciclos menores, mais fornecedores avaliados, rastreabilidade total e go-live em semanas, não em trimestres.',
-    ctaPrimary: 'O que oferecemos',
-    ctaSecondary: 'Saiba mais',
     trust: ['Metalcorp', 'Industrias B', 'Valtec', 'Nordika', 'Promind'],
     cards: [
       { stat: '−42%', label: 'Ciclo da OC', desc: 'Do pedido interno à ordem aprovada para o fornecedor.' },
@@ -700,10 +730,9 @@ const pt: Copy = {
   },
   steps: {
     tag: 'Como a INXORA funciona',
-    title: 'Três passos para o controle dos fornecedores',
+    titleAccent: 'Três passos',
+    titleRest: ' para o controle dos fornecedores',
     sub: 'Da entrada de dados à rastreabilidade completa, com Customer Success dedicado. A maioria dos clientes entra em produção em menos de 30 dias.',
-    ctaPrimary: 'Módulos',
-    ctaSecondary: 'Mais detalhes',
     list: [
       {
         label: 'Passo 1',
@@ -724,10 +753,11 @@ const pt: Copy = {
   },
   platform: {
     tag: 'Plataforma',
-    title: 'Capacidades que colocam a INXORA em outro patamar',
+    titleLead: 'Capacidades que colocam a ',
+    titleAccent: 'INXORA',
+    titleSuffix: ' em outro patamar',
     sub: 'Além de um repositório de fornecedores: regras, integrações, análise e rastreabilidade com a segurança e governança que o B2B industrial exige.',
     ctaPrimary: 'Falar com um especialista',
-    ctaSecondary: 'Explorar a plataforma',
     visual: {
       rucLine: 'RUC / fornecedor',
       poEvents7d: 'Eventos de OC (7d)',
@@ -881,7 +911,9 @@ const pt: Copy = {
   cta: {
     badge: 'Demo guiada · 30 minutos',
     h2Line1: 'Pare de viver de planilha.',
-    h2Em: 'Comece a operar com a INXORA.',
+    h2Line2Lead: 'Comece a operar com a ',
+    h2Line2Brand: 'INXORA',
+    h2Line2Suffix: '.',
     p: 'Agende uma demo. Mostramos a plataforma com o contexto do seu setor e um plano de implementação objetivo.',
     cta1: 'Solicitar demo',
   },
@@ -889,8 +921,6 @@ const pt: Copy = {
     demo: 'Olá INXORA, gostaria de solicitar uma demo da plataforma de gestão de fornecedores industriais.',
     expert: 'Olá INXORA, quero falar com um especialista sobre a INXORA para nossa equipe de compras.',
     sales: 'Olá INXORA, somos uma organização maior e queremos falar com vendas / plano Enterprise.',
-    modules: 'Olá INXORA, quero conhecer os módulos e o que a plataforma oferece.',
-    platformDetail: 'Olá INXORA, preciso de mais detalhes sobre como a INXORA se encaixa na nossa operação.',
   },
   footer: {
     blurb: 'Seu parceiro estratégico em fornecimentos industriais e equipamentos de segurança.',

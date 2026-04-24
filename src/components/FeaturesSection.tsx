@@ -52,7 +52,7 @@ function PlatformVisual({ index, visual }: { index: number; visual: PlatformVisu
             INX
           </div>
           <div className="absolute right-8 top-1/2 -translate-y-1/2 w-2 h-0.5 bg-gray-300" />
-          <div className="absolute right-1 top-1/2 -translate-y-1/2 w-7 h-6 rounded bg-emerald-100/80 border border-emerald-200" />
+          <div className="absolute right-1 top-1/2 -translate-y-1/2 w-7 h-6 rounded bg-[#eef0f6] border border-[#9d8494]/35" />
         </div>
       </div>
     );
@@ -108,6 +108,16 @@ function PlatformVisual({ index, visual }: { index: number; visual: PlatformVisu
   );
 }
 
+/** Acentos en títulos de tarjetas (ciclo marca: navy, vino, esmeralda, índigo, ámbar, vino) */
+const PLATFORM_CARD_TITLE_CLASS = [
+  'text-[#171D4C]',
+  'text-[#771A53]',
+  'text-[#2a3163]',
+  'text-[#5c4a58]',
+  'text-[#171D4C]',
+  'text-[#771A53]',
+] as const;
+
 const FeaturesSection: React.FC = () => {
   const { copy } = useI18nCopy();
   const p = copy.platform;
@@ -124,26 +134,22 @@ const FeaturesSection: React.FC = () => {
           <span className="inline-block text-[10px] sm:text-xs font-medium text-[#171D4C] border border-[#171D4C]/15 bg-[#171D4C]/[0.04] rounded-full px-3 py-1.5 shadow-sm">
             {p.tag}
           </span>
-          <h2 className="mt-4 sm:mt-5 font-display text-2xl sm:text-3xl md:text-[1.9rem] font-medium tracking-tight text-gray-900 leading-tight">
-            {p.title}
+          <h2 className="section-heading mt-4 sm:mt-5 text-gray-900">
+            <span className="text-gray-900">{p.titleLead}</span>
+            <span className="text-[#771A53]">{p.titleAccent}</span>
+            {p.titleSuffix ? <span className="text-gray-900">{p.titleSuffix}</span> : null}
           </h2>
-          <p className="mt-4 text-[15px] sm:text-base text-gray-500 leading-relaxed">
+          <p className="section-lede mt-4 text-gray-500">
             {p.sub}
           </p>
-          <div className="mt-8 flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center">
+          <div className="mt-8 flex justify-center">
             <a
               href={inxoraWhatsAppUrl(w.expert)}
-              className="inline-flex items-center justify-center gap-2 rounded-lg px-5 py-2.5 text-sm font-medium bg-[#1A1A1A] text-white border border-[#1A1A1A] hover:bg-gray-800 transition-colors"
+              className="inline-flex items-center justify-center gap-2 rounded-lg px-5 py-2.5 text-sm font-medium bg-[#171D4C] text-white border border-[#171D4C] hover:bg-[#771A53] hover:border-[#771A53] transition-colors"
               target="_blank"
               rel="noopener noreferrer"
             >
               {p.ctaPrimary}
-            </a>
-            <a
-              href="#como"
-              className="inline-flex items-center justify-center gap-2 rounded-lg px-5 py-2.5 text-sm font-medium bg-white text-gray-800 border border-gray-200 hover:border-gray-300 transition-colors"
-            >
-              {p.ctaSecondary}
             </a>
           </div>
         </header>
@@ -154,7 +160,9 @@ const FeaturesSection: React.FC = () => {
               key={item.title}
               className="flex min-h-0 flex-col border border-gray-200/80 rounded-2xl bg-white p-5 sm:p-6 shadow-[0_1px_3px_rgba(0,0,0,0.04)] hover:shadow-md hover:border-gray-200 transition-shadow duration-300 h-full"
             >
-              <h3 className="shrink-0 text-base sm:text-lg font-medium text-gray-900 leading-snug text-left">
+              <h3
+                className={`shrink-0 text-base sm:text-lg font-medium leading-snug text-left ${PLATFORM_CARD_TITLE_CLASS[i % PLATFORM_CARD_TITLE_CLASS.length]}`}
+              >
                 {item.title}
               </h3>
               <p className="mt-2.5 shrink-0 min-h-[4.25rem] sm:min-h-[4.75rem] text-sm text-gray-500 leading-relaxed text-left">
