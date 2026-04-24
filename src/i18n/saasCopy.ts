@@ -151,7 +151,7 @@ const es: Copy = {
   doc: {
     title: 'INXORA — Centraliza tus proveedores industriales',
     description:
-      'INXORA centraliza el registro, evaluación, órdenes de compra, contratos, pagos y riesgos de cada proveedor. Con un CRM dedicado por cliente, tu equipo de compras opera con visibilidad total y trazabilidad completa.',
+      'INXORA es un SRM (Supplier Relationship Management, gestión de relaciones con proveedores) para compras industriales. Centraliza registro, evaluación, OC, contratos, pagos y riesgo por proveedor, con visibilidad y trazabilidad de extremo a extremo.',
   },
   nav: {
     product: 'Producto',
@@ -168,7 +168,7 @@ const es: Copy = {
   hero: {
     h1Line1: 'Control total sobre tus proveedores',
     h1Em: 'Sin Excel, sin riesgos ocultos.',
-    sub: 'INXORA es el CRM diseñado para equipos de compras industriales. Centraliza evaluaciones, contratos y pagos en un solo panel. Recupera la trazabilidad de tu cadena de suministro hoy.',
+    sub: 'INXORA es un SRM para equipos de compras industriales. Centraliza evaluaciones, contratos y pagos en un solo panel. Recupera la trazabilidad de tu cadena de suministro hoy.',
     ctaHow: 'Cómo lo hacemos',
     ctaDemo: 'Solicita una demo',
     play: 'Ver el producto en 60 s',
@@ -208,7 +208,7 @@ const es: Copy = {
       {
         label: 'Paso 3',
         title: 'Opera, paga y monitorea en un solo flujo',
-        body: 'Emite OC, versiona contratos, ejecuta pagos y mide ahorro. Reportes, alertas y un CRM de relación para crecer con tus mejores proveedores.',
+        body: 'Emite OC, versiona contratos, ejecuta pagos y mide ahorro. Reportes, alertas y SRM: gestión de relación con proveedores para fortalecer a tus mejores suministradores.',
       },
     ],
   },
@@ -231,7 +231,7 @@ const es: Copy = {
       { title: 'Contratos activos', body: 'Plazos, cláusulas, SLAs y renegociación bajo un mismo techo, con avisos.' },
       { title: 'Pagos y conciliación', body: 'Factura vs. OC, circuitos de pago y conciliación bancaria sin fricción.' },
       { title: 'Riesgo y compliance', body: 'Radar de indicadores, alertas y trazas para auditoría y terceros de control.' },
-      { title: 'CRM por cliente', body: 'Relación, actividades, pipeline: cada cuenta industrial con su espacio dedicado.' },
+      { title: 'Cuenta proveedor (SRM)', body: 'Relación, actividades y seguimiento: cada proveedor con su espacio dedicado.' },
     ],
   },
   problem: {
@@ -421,7 +421,7 @@ const en: Copy = {
   doc: {
     title: 'INXORA — Centralize your industrial suppliers',
     description:
-      'INXORA unifies registration, assessment, purchase orders, contracts, payments, and risk for every vendor. With a client-dedicated CRM, your procurement team gains full visibility and end-to-end traceability.',
+      'INXORA is an SRM platform for industrial procurement. It unifies registration, assessment, purchase orders, contracts, payments, and risk for every vendor—full visibility and end-to-end traceability for your team.',
   },
   nav: {
     product: 'Product',
@@ -438,7 +438,7 @@ const en: Copy = {
   hero: {
     h1Line1: 'Total control of your industrial suppliers',
     h1Em: 'No spreadsheets. No hidden risks.',
-    sub: 'INXORA is the CRM for industrial procurement teams. Centralize assessments, contracts, and payments in one place—and restore end-to-end traceability across your supply chain.',
+    sub: 'INXORA is an SRM for industrial procurement teams. Centralize assessments, contracts, and payments in one place—and restore end-to-end traceability across your supply chain.',
     ctaHow: 'How it works',
     ctaDemo: 'Get a quick demo',
     play: '60-second product tour',
@@ -477,7 +477,7 @@ const en: Copy = {
       {
         label: 'Step 3',
         title: 'Run, pay, and monitor in one place',
-        body: 'Issue POs, version contracts, execute payments, and track savings. Executive reporting, risk alerts, and a CRM to grow your best partners.',
+        body: 'Issue POs, version contracts, execute payments, and track savings. Executive reporting, risk alerts, and SRM to grow your best partners.',
       },
     ],
   },
@@ -501,7 +501,7 @@ const en: Copy = {
       { title: 'Active contracts', body: 'Milestones, terms, and SLAs in one place, with renewals and alerts covered.' },
       { title: 'Payments & matching', body: 'Invoice-to-PO matching, payment cycles, and bank reconciliation without the glue work.' },
       { title: 'Risk & compliance', body: 'Signals, alerts, and an audit trail ready for your risk and control teams.' },
-      { title: 'Account CRM', body: 'Contacts, activities, and deal pipeline—each account gets its own workspace.' },
+      { title: 'Supplier account hub (SRM)', body: 'Contacts, activities, and pipeline—each vendor in one dedicated workspace.' },
     ],
   },
   problem: {
@@ -691,7 +691,7 @@ const pt: Copy = {
   doc: {
     title: 'INXORA — Centralize seus fornecedores industriais',
     description:
-      'A INXORA unifica cadastro, avaliação, ordens de compra, contratos, pagamentos e risco de cada fornecedor. Com um CRM dedicado por cliente, a equipe de compras ganha visibilidade total e rastreabilidade de ponta a ponta.',
+      'A INXORA é uma plataforma SRM (gestão de relacionamento com fornecedores) para compras industriais. Unifica cadastro, avaliação, ordens de compra, contratos, pagamentos e risco por fornecedor, com visibilidade e rastreabilidade de ponta a ponta.',
   },
   nav: {
     product: 'Produto',
@@ -708,7 +708,7 @@ const pt: Copy = {
   hero: {
     h1Line1: 'Controle total dos seus fornecedores',
     h1Em: 'Sem planilhas, sem riscos invisíveis.',
-    sub: 'A INXORA é o CRM feito para equipes de compras industriais. Centralize avaliações, contratos e pagamentos em um só painel. Recupere a rastreabilidade da cadeia de suprimentos hoje.',
+    sub: 'A INXORA é um SRM (gestão de relacionamento com fornecedores) para equipes de compras industriais. Centralize avaliações, contratos e pagamentos em um só painel. Recupere a rastreabilidade da cadeia de suprimentos hoje.',
     ctaHow: 'Como fazemos',
     ctaDemo: 'Solicite uma demo',
     play: 'Ver o produto em 60 s',
@@ -747,7 +747,7 @@ const pt: Copy = {
       {
         label: 'Passo 3',
         title: 'Opere, pague e monitore em um fluxo',
-        body: 'Emita OCs, versione contratos, pague e meça economia. Relatórios, alertas e um CRM de relacionamento com os melhores fornecedores.',
+        body: 'Emita OCs, versione contratos, pague e meça economia. Relatórios, alertas e SRM: gestão de relacionamento com os melhores fornecedores.',
       },
     ],
   },
@@ -771,7 +771,7 @@ const pt: Copy = {
       { title: 'Contratos ativos', body: 'Prazos, cláusulas, SLAs e renegociação em um só lugar, com alertas.' },
       { title: 'Pagos e conciliação', body: 'Nota vs. OC, fluxos de pagamento e conciliação bancária sem fricção.' },
       { title: 'Risco e compliance', body: 'Indicadores, alertas e rastros para auditoria e áreas de controle.' },
-      { title: 'CRM por cliente', body: 'Relacionamento, atividades e funil: cada conta industrial com espaço dedicado.' },
+      { title: 'Conta fornecedor (SRM)', body: 'Relacionamento, atividades e funil: cada fornecedor com seu espaço dedicado.' },
     ],
   },
   problem: {
